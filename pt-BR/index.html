@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI Chat Center: acompanhe e responda às suas sessões do Claude Code numa só janela de chat</title>
+  <meta name="description" content="Um plugin do Claude Code com um pequeno app web local, no estilo do WhatsApp. Código aberto, roda no seu computador. O que funciona, o que não funciona e o que ainda está em teste, em cada sistema.">
+  <link rel="canonical" href="https://marcelod.github.io/ai-chat-center-site/pt-BR/">
+  <link rel="alternate" hreflang="en" href="https://marcelod.github.io/ai-chat-center-site/">
+  <link rel="alternate" hreflang="pt-BR" href="https://marcelod.github.io/ai-chat-center-site/pt-BR/">
+  <link rel="alternate" hreflang="x-default" href="https://marcelod.github.io/ai-chat-center-site/">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f4f5f7" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0e1015" media="(prefers-color-scheme: dark)">
+  <link rel="icon" type="image/svg+xml" href="../assets/brand/logo.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/brand/logo-32.png">
+  <link rel="apple-touch-icon" href="../assets/brand/icon-192.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="AI Chat Center">
+  <meta property="og:title" content="AI Chat Center">
+  <meta property="og:description" content="Acompanhe e responda às suas sessões do Claude Code numa só janela de chat. Código aberto, roda no seu computador.">
+  <meta property="og:url" content="https://marcelod.github.io/ai-chat-center-site/pt-BR/">
+  <meta property="og:image" content="https://marcelod.github.io/ai-chat-center-site/assets/img/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="O logo do AI Chat Center, um balão de conversa dentro de um C azul e violeta, ao lado do nome e de uma linha sobre o plugin.">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="AI Chat Center">
+  <meta name="twitter:description" content="Acompanhe e responda às suas sessões do Claude Code numa só janela de chat. Código aberto, roda no seu computador.">
+  <meta name="twitter:image" content="https://marcelod.github.io/ai-chat-center-site/assets/img/og-image.png">
+  <link rel="preload" href="../assets/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <script src="../assets/js/site.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Pular para o conteúdo</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="./">
+        <img src="../assets/brand/logo.svg" width="30" height="30" alt="">
+        <span>AI Chat Center</span>
+      </a>
+      <nav class="site-nav" aria-label="Seções">
+        <ul>
+          <li><a href="#what">Para que serve</a></li>
+          <li><a href="#features">Recursos</a></li>
+          <li><a href="#use">Como usar</a></li>
+          <li><a href="#status">O que funciona</a></li>
+          <li><a href="#install">Instalação</a></li>
+          <li><a href="#privacy">Privacidade</a></li>
+        </ul>
+      </nav>
+      <a class="lang-switch" href="../" hreflang="en" lang="en">English</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="wrap">
+        <div>
+          <img class="hero-logo" src="../assets/brand/logo.svg" width="72" height="72" alt="">
+          <h1 id="hero-title"><span class="grad">AI Chat Center</span></h1>
+          <p class="tagline">Acompanhe e responda às suas sessões do Claude Code numa só janela de chat.</p>
+          <p class="lede">Um plugin do Claude Code com um pequeno app web local, no estilo do WhatsApp. Fique de olho em tarefas longas, responda quando o Claude terminar e inicie ou retome sessões sem abrir um terminal. Tudo roda no seu computador.</p>
+          <p class="lede">É uma ferramenta pessoal de código aberto: feita primeiro para o meu próprio uso do Claude Code, e compartilhada como está. Esta página diz com clareza o que funciona, o que não funciona e o que ainda está em teste.</p>
+          <div class="actions">
+            <a class="button primary" href="#install">Instalar</a>
+            <a class="button" href="#status">O que funciona no seu sistema</a>
+            <a class="button" href="https://github.com/marcelod/ai-chat-center">GitHub</a>
+          </div>
+          <ul class="facts">
+            <li>Versão 0.11.10</li>
+            <li>Licença MIT</li>
+            <li>Só para o Claude Code</li>
+            <li>Em inglês e português do Brasil</li>
+          </ul>
+        </div>
+        <figure>
+          <img class="slot" src="../assets/img/hero.webp" width="1600" height="1000" alt="Ilustração: várias conversas com um assistente de IA reunidas numa janela de app tranquila.">
+        </figure>
+      </div>
+    </section>
+
+    <section id="what" aria-labelledby="what-title">
+      <div class="wrap">
+        <span class="eyebrow">A ideia</span>
+        <h2 id="what-title">Para que serve</h2>
+        <div class="split">
+          <div class="prose">
+            <p>As sessões do Claude Code rodam em terminais, e uma tarefa longa muitas vezes termina, ou para esperando você, enquanto você olha outra coisa. O AI Chat Center põe todas as sessões conectadas numa janela de chat, como um app de mensagens: cada sessão é uma conversa, com as mensagens, as respostas do Claude, as ações que ele executou e os agentes com quem ele conversou.</p>
+            <p>Você vê de relance qual sessão está trabalhando, qual está parada e qual espera você, e responde pelo app. Uma mensagem mandada enquanto o Claude trabalha espera numa fila e é entregue no fim do turno. Na mesma janela você inicia, retoma e para sessões em segundo plano, então muitas tarefas nem precisam de um terminal.</p>
+          </div>
+          <div class="panel">
+            <h3>Soma ao que você usa, não substitui</h3>
+            <p>Você continua com o seu terminal, o seu editor e as outras formas como já usa o Claude Code. As sessões continuam sendo sessões comuns do Claude Code: o app lê o que o Claude Code já grava, e uma mensagem do app chega ao Claude como se você a tivesse digitado no terminal. Feche o app e as suas sessões seguem como antes.</p>
+            <p class="note">Não há conta, banco de dados nem serviço na nuvem por trás.</p>
+          </div>
+        </div>
+        <figure class="video demo">
+          <video controls muted loop playsinline preload="none" width="1280" height="720" poster="../assets/video/demo-poster.webp" aria-label="Demonstração: conectar uma sessão com /cc, o app abrindo e a resposta ao Claude pelo app.">
+            <source src="../assets/video/demo.webm" type="video/webm">
+            <source src="../assets/video/demo.mp4" type="video/mp4">
+          </video>
+          <figcaption>Uma demonstração curta, gravada com sessões inventadas: conectar uma sessão com <code>/cc</code>, acompanhar pelo app e responder.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="features" aria-labelledby="features-title">
+      <div class="wrap">
+        <span class="eyebrow">Recursos</span>
+        <h2 id="features-title">O que ele faz</h2>
+        <p class="section-intro">As partes principais do app. Quando um recurso depende do sistema, a linha embaixo dele diz; a <a href="#status">tabela de situação</a> tem os detalhes.</p>
+
+        <article class="feature">
+          <div class="feature-text">
+            <h3>Todas as sessões conectadas numa janela</h3>
+            <p>Mensagens, respostas, as ações que o Claude executou e os agentes com quem ele conversou. Busque, renomeie, fixe e agrupe as conversas por projeto.</p>
+          </div>
+          <figure>
+            <img class="slot" src="../assets/img/screenshot-conversations.png" width="1440" height="900" loading="lazy" alt="Captura de tela: a lista de conversas ao lado de uma conversa aberta com o Claude.">
+          </figure>
+        </article>
+
+        <article class="feature">
+          <div class="feature-text">
+            <h3>Responda enquanto o Claude trabalha</h3>
+            <p>Mensagens mandadas enquanto o Claude trabalha esperam numa fila e são entregues no fim do turno, ou na hora com "Enviar agora". Anexe arquivos e imagens, use respostas rápidas e, se você ligar, responda às perguntas de múltipla escolha do Claude pelo app.</p>
+          </div>
+          <div class="feature-media">
+            <figure class="video">
+              <video controls muted loop playsinline preload="none" width="1280" height="720" poster="../assets/video/reply-poster.webp" aria-label="Vídeo: uma mensagem mandada enquanto o Claude trabalha espera na fila e é entregue no fim do turno.">
+                <source src="../assets/video/reply.webm" type="video/webm">
+                <source src="../assets/video/reply.mp4" type="video/mp4">
+              </video>
+            </figure>
+            <figure>
+              <img class="slot" src="../assets/img/screenshot-conversation.png" width="1440" height="900" loading="lazy" alt="Captura de tela: uma conversa com as respostas do Claude, as ações que ele executou e uma mensagem na fila.">
+            </figure>
+          </div>
+        </article>
+
+        <article class="feature">
+          <div class="feature-text">
+            <h3>Duas conversas lado a lado</h3>
+            <p>Arraste uma da lista para a conversa aberta, ou escolha "Abrir ao lado" no menu ⋮ dela. Numa janela estreita, aparece uma de cada vez.</p>
+            <p class="platforms">Novo na 0.11.7, ainda em teste.</p>
+          </div>
+          <figure>
+            <img class="slot" src="../assets/img/screenshot-side-by-side.png" width="1440" height="900" loading="lazy" alt="Captura de tela: duas conversas abertas lado a lado, com um divisor entre elas.">
+          </figure>
+        </article>
+
+        <article class="feature">
+          <div class="feature-text">
+            <h3>Sessões em segundo plano</h3>
+            <p>Inicie, retome, pare e remova sessões em segundo plano do Claude Code pelo app, em qualquer pasta dentro da sua pasta pessoal, se quiser num worktree próprio do git ou a partir de um dos seus agentes ou skills. Rode comandos <code>/</code> nelas e troque modelo, esforço e modo de permissão.</p>
+            <p class="platforms">No Windows, comandos <code>/</code>, troca de modelo, esforço e modo de permissão e skills como modelo de início ainda não estão disponíveis.</p>
+          </div>
+          <div class="feature-media">
+            <figure class="video">
+              <video controls muted loop playsinline preload="none" width="1280" height="720" poster="../assets/video/background-poster.webp" aria-label="Vídeo: iniciar uma sessão em segundo plano pelo botão + e mandar a primeira tarefa.">
+                <source src="../assets/video/background.webm" type="video/webm">
+                <source src="../assets/video/background.mp4" type="video/mp4">
+              </video>
+            </figure>
+            <figure>
+              <img class="slot" src="../assets/img/screenshot-background.png" width="1440" height="900" loading="lazy" alt="Captura de tela: o diálogo de nova sessão com a pasta, o modelo e o modo de permissão inicial.">
+            </figure>
+          </div>
+        </article>
+
+        <article class="feature">
+          <div class="feature-text">
+            <h3>Modo terminal</h3>
+            <p>A tela de verdade do Claude Code de uma sessão em segundo plano dentro do app. Cada tecla vai direto para ela: aprovações, Esc, Tab e todos os comandos <code>/</code> funcionam como num terminal. Só o token e as chaves do app aparecem mascarados.</p>
+            <p class="platforms">Só sessões em segundo plano, no Linux e no macOS. Ainda não disponível no Windows.</p>
+          </div>
+          <figure class="video">
+            <video controls muted loop playsinline preload="none" width="1280" height="720" poster="../assets/video/terminal-poster.webp" aria-label="Vídeo: trocar uma conversa do chat para o modo terminal e aprovar uma permissão nele.">
+              <source src="../assets/video/terminal.webm" type="video/webm">
+              <source src="../assets/video/terminal.mp4" type="video/mp4">
+            </video>
+          </figure>
+        </article>
+
+        <article class="feature">
+          <div class="feature-text">
+            <h3>Estado das sessões e painel geral</h3>
+            <p>Cada sessão mostra se está trabalhando, parada ou esperando você. Um painel geral lista todas, e o app pode mostrar notificações do navegador, se você quiser.</p>
+          </div>
+          <figure>
+            <img class="slot" src="../assets/img/screenshot-overview.png" width="1440" height="900" loading="lazy" alt="Captura de tela: o painel geral listando sessões trabalhando, paradas ou esperando.">
+          </figure>
+        </article>
+
+        <article class="feature">
+          <div class="feature-text">
+            <h3>Agendamentos</h3>
+            <p>Tarefas que o Claude roda neste computador todo dia, em dias da semana escolhidos ou uma vez por mês, numa pasta, com um modelo, um esforço e permissões Automático ou Pergunta tudo. Cada execução é uma sessão em segundo plano guardada como conversa. "Configurar com o Claude" deixa você descrever a tarefa num chat; nada roda antes da sua confirmação.</p>
+            <p class="platforms">O agendador do computador acorda o app: systemd ou cron no Linux, launchd no macOS, Agendador de Tarefas no Windows (experimental). As execuções precisam do computador ligado e acordado.</p>
+          </div>
+          <div class="feature-media">
+            <figure class="video">
+              <video controls muted loop playsinline preload="none" width="1280" height="720" poster="../assets/video/schedules-poster.webp" aria-label="Vídeo: criar um agendamento diário, confirmar e abrir a conversa de uma execução.">
+                <source src="../assets/video/schedules.webm" type="video/webm">
+                <source src="../assets/video/schedules.mp4" type="video/mp4">
+              </video>
+            </figure>
+            <figure>
+              <img class="slot" src="../assets/img/screenshot-schedules.png" width="1440" height="900" loading="lazy" alt="Captura de tela: a página de agendamentos com alguns agendamentos e o histórico de execuções de um deles.">
+            </figure>
+          </div>
+        </article>
+
+        <article class="feature">
+          <div class="feature-text">
+            <h3>Fundos e cenas</h3>
+            <p>Escolha um tema e dê um fundo a cada conversa: cor, degradê, imagem ou uma cena que muda conforme o contexto enche: um clima que vira tempestade, uma cidade que termina numa invasão alienígena, uma mesa que vira bagunça, um aquário, um escritório ou uma mina. As cenas também mostram os subagentes trabalhando e reagem à compactação, a uma pergunta esperando ou ao cache frio.</p>
+          </div>
+          <figure>
+            <img class="slot" src="../assets/img/screenshot-scenes.png" width="1440" height="900" loading="lazy" alt="Captura de tela: uma conversa com uma cena animada de fundo.">
+          </figure>
+        </article>
+
+        <h3>E também</h3>
+        <ul class="more">
+          <li><strong>Painel lateral</strong> Os arquivos que o Claude cita, a pasta da sessão, os subagentes dela e a tela do terminal.</li>
+          <li><strong>Exportar</strong> Uma conversa em Markdown ou PDF.</li>
+          <li><strong>Uso de 5 horas</strong> Opcional, com <code>usage on</code>: o seu uso e o percentual de contexto no app.</li>
+          <li><strong>Atualizações</strong> O app avisa quando há uma versão nova, com um botão Atualizar.</li>
+          <li><strong>Dois idiomas</strong> O app está em inglês e português do Brasil.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="use" aria-labelledby="use-title">
+      <div class="wrap">
+        <span class="eyebrow">Como usar</span>
+        <h2 id="use-title">Da instalação à primeira resposta</h2>
+        <ol class="steps">
+          <li>
+            <h3>Instale o plugin</h3>
+            <p>Dois comandos no Claude Code, depois ligue a atualização automática. Veja <a href="#install">Instalação</a>.</p>
+          </li>
+          <li>
+            <h3>Digite <code>/cc</code> numa sessão</h3>
+            <p>Ele conecta a sessão e abre o app. O link aparece no terminal; o Claude nunca o repete.</p>
+          </li>
+          <li>
+            <h3>Acompanhe e responda</h3>
+            <p>A sessão aparece como uma conversa. Escreva enquanto o Claude trabalha: a mensagem espera o fim do turno, ou vai na hora com "Enviar agora".</p>
+          </li>
+          <li>
+            <h3>Inicie sessões pelo app</h3>
+            <p>O botão <strong>+</strong> inicia uma sessão em segundo plano numa pasta; o menu ⋮ de uma conversa tem Retomar, Parar e Abrir no terminal.</p>
+          </li>
+          <li>
+            <h3>Ligue o que você precisa</h3>
+            <p>Configurações → Plugin mostra as opções do <code>/cc</code> (responder perguntas pelo app, modo terminal, uso de 5 horas…) com o comando a digitar para cada uma. Os agendamentos ficam no botão do despertador.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="how" aria-labelledby="how-title">
+      <div class="wrap">
+        <span class="eyebrow">Como funciona</span>
+        <h2 id="how-title">Um plugin e um pequeno servidor local</h2>
+        <ol class="steps">
+          <li>
+            <h3>O hub</h3>
+            <p>O <code>/cc</code> inicia um servidor local, o hub, em 127.0.0.1. Ele lê as transcrições que o Claude Code já grava, pergunta ao <code>claude agents</code> o estado de cada sessão e manda as mudanças para o app.</p>
+          </li>
+          <li>
+            <h3>Mensagens assinadas</h3>
+            <p>Uma mensagem que você manda pelo app é assinada pelo hub e posta na caixa de entrada da sessão, em <code>~/.ai-chat-center</code>.</p>
+          </li>
+          <li>
+            <h3>O waiter</h3>
+            <p>Um pequeno processo por sessão confere a assinatura e entrega a mensagem ao Claude quando o turno termina, como se você a tivesse digitado.</p>
+          </li>
+        </ol>
+        <figure>
+          <img class="slot" src="../assets/img/how-it-works.webp" width="1600" height="700" loading="lazy" alt="Ilustração: um terminal, um pequeno servidor local e uma janela de chat ligados num ciclo, num só computador.">
+        </figure>
+      </div>
+    </section>
+
+    <section id="status" aria-labelledby="status-title">
+      <div class="wrap">
+        <span class="eyebrow">Situação real</span>
+        <h2 id="status-title">O que funciona, o que não funciona, o que está em teste</h2>
+        <p class="section-intro">Na versão 0.11.10 (dezembro de 2026). O AI Chat Center é feito e usado todo dia no Linux. Os testes automáticos também rodam no macOS e no Windows, mas muito pouco foi experimentado por uma pessoa nesses sistemas. Se você usar lá, contar o que aconteceu, de bom ou de ruim, ajuda muito: <a href="https://github.com/marcelod/ai-chat-center/issues">abra uma issue</a>.</p>
+
+        <ul class="glance">
+          <li>
+            <h3>Linux</h3>
+            <span class="st st-works">Funciona</span>
+            <p>Onde ele é feito e usado todo dia. Os recursos mais novos ainda estão sendo confirmados no uso (lista abaixo).</p>
+          </li>
+          <li>
+            <h3>macOS</h3>
+            <span class="st st-untested">Não testado numa máquina real</span>
+            <p>Tudo é feito também para o macOS e os testes automáticos rodam lá, mas ele ainda não foi rodado num Mac de verdade.</p>
+          </li>
+          <li>
+            <h3>Windows</h3>
+            <span class="st st-off">Disponível em parte</span>
+            <p>Chat, sessões em segundo plano e agendamentos (experimental) estão feitos; vários recursos ainda não estão disponíveis. Além dos testes automáticos, houve um primeiro teste de instalação num PC de verdade.</p>
+          </li>
+        </ul>
+
+        <h3>Legenda</h3>
+        <ul class="legend">
+          <li><span class="st st-works">Funciona</span><span class="why">Usado com frequência neste sistema, e funcionando.</span></li>
+          <li><span class="st st-little">Deve funcionar, pouco testado</span><span class="why">Experimentado só um pouco neste sistema, ou novo e ainda não confirmado no uso do dia a dia.</span></li>
+          <li><span class="st st-untested">Não testado numa máquina real</span><span class="why">Feito para este sistema e coberto pelos testes automáticos, mas ninguém usou lá ainda.</span></li>
+          <li><span class="st st-off">Ainda não disponível</span><span class="why">Desligado neste sistema por enquanto.</span></li>
+        </ul>
+
+        <div class="table-wrap">
+          <table class="status">
+            <caption>Situação por recurso e sistema, versão 0.11.10. Fontes: o README, o changelog e as notas de teste do plugin.</caption>
+            <thead>
+              <tr>
+                <th scope="col">Recurso</th>
+                <th scope="col">Linux</th>
+                <th scope="col">macOS</th>
+                <th scope="col">Windows</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Conectar uma sessão com <code>/cc</code> e conversar (mensagens, ações, fila, "Enviar agora")</th>
+                <td data-label="Linux"><span class="st st-works">Funciona</span></td>
+                <td data-label="macOS"><span class="st st-untested">Não testado numa máquina real</span></td>
+                <td data-label="Windows"><span class="st st-untested">Não testado numa máquina real</span><small>Precisa do Node.js no PATH que o Claude Code enxerga.</small></td>
+              </tr>
+              <tr>
+                <th scope="row">O app numa janela própria, com atalho no menu (<code>window on</code>)</th>
+                <td data-label="Linux"><span class="st st-works">Funciona</span><small>O atalho supõe o perfil "Default" do Chrome.</small></td>
+                <td data-label="macOS"><span class="st st-untested">Não testado numa máquina real</span></td>
+                <td data-label="Windows"><span class="st st-little">Deve funcionar, pouco testado</span><small>Funcionou no primeiro teste num PC de verdade, depois de instalar o Node.js e ajustar o PATH.</small></td>
+              </tr>
+              <tr>
+                <th scope="row">Abrir o app sem Chrome, Chromium ou Edge</th>
+                <td data-label="Linux"><span class="st st-works">Funciona</span></td>
+                <td data-label="macOS"><span class="st st-untested">Não testado numa máquina real</span><small>Abre no Safari (16.4 ou mais novo).</small></td>
+                <td data-label="Windows"><span class="st st-untested">Não testado numa máquina real</span></td>
+              </tr>
+              <tr>
+                <th scope="row">Duas conversas lado a lado</th>
+                <td data-label="Linux"><span class="st st-little">Deve funcionar, pouco testado</span><small>Novo na 0.11.7.</small></td>
+                <td data-label="macOS"><span class="st st-untested">Não testado numa máquina real</span></td>
+                <td data-label="Windows"><span class="st st-untested">Não testado numa máquina real</span></td>
+              </tr>
+              <tr>
+                <th scope="row">Estado das sessões, painel geral, notificações do navegador</th>
+                <td data-label="Linux"><span class="st st-works">Funciona</span></td>
+                <td data-label="macOS"><span class="st st-untested">Não testado numa máquina real</span></td>
+                <td data-label="Windows"><span class="st st-untested">Não testado numa máquina real</span></td>
+              </tr>
+              <tr>
+                <th scope="row">Sessões em segundo plano: iniciar, retomar, parar, remover</th>
+                <td data-label="Linux"><span class="st st-works">Funciona</span><small>Retomar quando a pasta da sessão foi apagada é novo na 0.11.10.</small></td>
+                <td data-label="macOS"><span class="st st-untested">Não testado numa máquina real</span></td>
+                <td data-label="Windows"><span class="st st-untested">Não testado numa máquina real</span><small>Uma sessão não pode começar numa pasta de rede.</small></td>
+              </tr>
+              <tr>
+                <th scope="row">Comandos <code>/</code>, modelo e esforço pelo app</th>
+                <td data-label="Linux"><span class="st st-works">Funciona</span></td>
+                <td data-label="macOS"><span class="st st-untested">Não testado numa máquina real</span></td>
+                <td data-label="Windows"><span class="st st-off">Ainda não disponível</span></td>
+              </tr>
+              <tr>
+                <th scope="row">Trocar o modo de permissão pelo app</th>
+                <td data-label="Linux"><span class="st st-works">Funciona</span></td>
+                <td data-label="macOS"><span class="st st-untested">Não testado numa máquina real</span></td>
+                <td data-label="Windows"><span class="st st-off">Ainda não disponível</span></td>
+              </tr>
+              <tr>
+                <th scope="row">Modo terminal e a tela da sessão</th>
+                <td data-label="Linux"><span class="st st-works">Funciona</span><small>Pequenas quebras no desenho de vez em quando.</small></td>
+                <td data-label="macOS"><span class="st st-untested">Não testado numa máquina real</span></td>
+                <td data-label="Windows"><span class="st st-off">Ainda não disponível</span></td>
+              </tr>
+              <tr>
+                <th scope="row">Abrir uma sessão numa janela de terminal</th>
+                <td data-label="Linux"><span class="st st-works">Funciona</span></td>
+                <td data-label="macOS"><span class="st st-untested">Não testado numa máquina real</span></td>
+                <td data-label="Windows"><span class="st st-untested">Não testado numa máquina real</span></td>
+              </tr>
+              <tr>
+                <th scope="row">Nova sessão a partir de um dos seus agentes</th>
+                <td data-label="Linux"><span class="st st-works">Funciona</span></td>
+                <td data-label="macOS"><span class="st st-untested">Não testado numa máquina real</span></td>
+                <td data-label="Windows"><span class="st st-untested">Não testado numa máquina real</span></td>
+              </tr>
+              <tr>
+                <th scope="row">Nova sessão a partir de uma das suas skills</th>
+                <td data-label="Linux"><span class="st st-works">Funciona</span></td>
+                <td data-label="macOS"><span class="st st-untested">Não testado numa máquina real</span></td>
+                <td data-label="Windows"><span class="st st-off">Ainda não disponível</span></td>
+              </tr>
+              <tr>
+                <th scope="row">Agendamentos</th>
+                <td data-label="Linux"><span class="st st-works">Funciona</span><small>Experimentado com um timer do systemd do usuário. Rodar um agendamento na mão para cobrir uma execução perdida é novo na 0.11.5.</small></td>
+                <td data-label="macOS"><span class="st st-untested">Não testado numa máquina real</span><small>Usa o launchd.</small></td>
+                <td data-label="Windows"><span class="st st-untested">Não testado numa máquina real</span><small>Experimental (Agendador de Tarefas).</small></td>
+              </tr>
+              <tr>
+                <th scope="row">Respostas de múltipla escolha, anexos, respostas rápidas</th>
+                <td data-label="Linux"><span class="st st-works">Funciona</span></td>
+                <td data-label="macOS"><span class="st st-untested">Não testado numa máquina real</span></td>
+                <td data-label="Windows"><span class="st st-untested">Não testado numa máquina real</span></td>
+              </tr>
+              <tr>
+                <th scope="row">Busca, exportação, temas, fundos e cenas</th>
+                <td data-label="Linux"><span class="st st-works">Funciona</span></td>
+                <td data-label="macOS"><span class="st st-untested">Não testado numa máquina real</span></td>
+                <td data-label="Windows"><span class="st st-untested">Não testado numa máquina real</span></td>
+              </tr>
+              <tr>
+                <th scope="row">Uso de 5 horas no app (<code>usage on</code>)</th>
+                <td data-label="Linux"><span class="st st-works">Funciona</span></td>
+                <td data-label="macOS"><span class="st st-untested">Não testado numa máquina real</span></td>
+                <td data-label="Windows"><span class="st st-untested">Não testado numa máquina real</span><small>A sua status line roda no Git Bash ou no PowerShell.</small></td>
+              </tr>
+              <tr>
+                <th scope="row">Aviso de versão nova e o botão Atualizar</th>
+                <td data-label="Linux"><span class="st st-works">Funciona</span></td>
+                <td data-label="macOS"><span class="st st-untested">Não testado numa máquina real</span></td>
+                <td data-label="Windows"><span class="st st-untested">Não testado numa máquina real</span></td>
+              </tr>
+              <tr>
+                <th scope="row">Usar o app pelo celular ou por outro aparelho</th>
+                <td data-label="Linux"><span class="st st-off">Ainda não disponível</span><small>Planejado, nunca testado. Hoje o app só é acessível do computador onde ele roda.</small></td>
+                <td data-label="macOS"><span class="st st-off">Ainda não disponível</span></td>
+                <td data-label="Windows"><span class="st st-off">Ainda não disponível</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="two-col">
+          <div class="card" id="testing">
+            <h3>Em teste agora, ou ainda não pronto</h3>
+            <ul>
+              <li>Retomar uma conversa cuja pasta ou worktree foi apagado, e o app sempre achar o Claude Code pelo caminho completo (0.11.10).</li>
+              <li>A pergunta opcional antes de retomar com cache frio (0.11.9).</li>
+              <li>No Linux, o código de pareamento que abre o app só funcionar para a sua própria conta (0.11.8).</li>
+              <li>Duas conversas lado a lado (0.11.7).</li>
+              <li>Rodar um agendamento na mão para cobrir uma execução perdida (0.11.5).</li>
+              <li>A seção Plugin nas Configurações (0.11.4).</li>
+              <li>A explicação quando o Claude Code recusa uma sessão em segundo plano na sua pasta pessoal (0.11.3).</li>
+              <li>No macOS: o atalho do app, abrir o app no Safari, comandos <code>/</code>, modo terminal e agendamentos com o launchd.</li>
+              <li>No Windows: agendamentos com o Agendador de Tarefas, o uso de 5 horas com Git Bash ou PowerShell, e todo o resto num PC de verdade.</li>
+              <li>No Linux: <code>/cc</code> por SSH e no WSL.</li>
+              <li>Usar o app pelo celular ou por outro aparelho: planejado, não pronto e nunca testado.</li>
+            </ul>
+          </div>
+          <div class="card" id="limits">
+            <h3>Limites conhecidos</h3>
+            <ul>
+              <li>Pedidos de permissão são aprovados no terminal ou no modo terminal, não no modo chat.</li>
+              <li>Uma pergunta de múltipla escolha de um turno que você começou no terminal é respondida no terminal, e o modo de permissão de uma janela de terminal é trocado lá (Shift+Tab).</li>
+              <li>As mensagens do app esperam o fim do turno (a não ser com "Enviar agora"). Depois de mais de 24 horas com a sessão parada, elas esperam o próximo turno dela.</li>
+              <li>Depois de um <code>/compact</code>, o Claude pode esquecer a conexão: rode <code>/cc</code> de novo.</li>
+              <li>O app só é acessível deste computador, não pelo celular. Por enquanto, só para o Claude Code.</li>
+              <li>Os agendamentos precisam do computador ligado e acordado. No Linux, o timer do systemd do usuário só funciona com a sua sessão de usuário aberta (ou com lingering ligado).</li>
+              <li>Se o navegador travar, o <code>/cc</code> pode não abrir janela por até 150 segundos. Uma aba comum com o app conta como janela aberta, e o Chrome pode não trazer a janela para a frente.</li>
+              <li>"Abrir no terminal" diz que abriu assim que o terminal inicia; se o terminal falhar, nada aparece.</li>
+              <li>A busca entre conversas não traz os resumos (a busca dentro de uma conversa traz).</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="install" aria-labelledby="install-title">
+      <div class="wrap">
+        <span class="eyebrow">Instalação</span>
+        <h2 id="install-title">Instalação</h2>
+        <div class="install-grid">
+          <div>
+            <h3>Requisitos</h3>
+            <ul class="req">
+              <li><strong>Claude Code 2.1.333 ou mais novo.</strong> As sessões em segundo plano usam <code>claude --bg</code>, <code>claude agents</code> e <code>claude attach</code>.</li>
+              <li><strong>Node.js 18 ou mais novo no PATH que o Claude Code enxerga.</strong> Sem ele, todo prompt mostra um erro de hook. No Windows, o instalador nativo do Claude Code não instala o Node: instale (<code>winget install OpenJS.NodeJS.LTS</code>) e depois reabra todos os terminais e editores.</li>
+              <li><strong>Um navegador:</strong> Safari 16.4 ou mais novo, ou qualquer navegador atual. Chrome, Chromium ou Edge abrem o app numa janela própria; os outros abrem uma aba.</li>
+            </ul>
+          </div>
+          <div>
+            <h3>No Claude Code</h3>
+            <div class="code-block" data-copy-label="comandos de instalação">
+<pre><code>/plugin marketplace add marcelod/ai-chat-center
+/plugin install ai-chat-center@ai-chat-center</code></pre>
+            </div>
+            <p>Depois ligue a atualização automática: <code>/plugin</code> → <strong>Marketplaces</strong> → <strong>ai-chat-center</strong> → ative o auto-update. Digite <code>/cc</code> numa sessão.</p>
+            <table class="cmd-table">
+              <thead>
+                <tr><th scope="col">Comando</th><th scope="col">O que faz</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><code>/cc</code></td><td>Conecta (ou reconecta) a sessão e abre o app.</td></tr>
+                <tr><td><code>/ai-chat-center:cc off</code></td><td>Desconecta a sessão. As mensagens ainda não entregues são descartadas.</td></tr>
+                <tr><td><code>/ai-chat-center:cc answers on</code></td><td>Deixa o app responder às perguntas de múltipla escolha do Claude, inclusive confirmações. Desligado por padrão.</td></tr>
+                <tr><td><code>/ai-chat-center:cc window on</code></td><td>Abre o app numa janela própria a cada <code>/cc</code>. Ligado por padrão.</td></tr>
+                <tr><td><code>/ai-chat-center:cc usage on</code></td><td>Mostra o seu uso de 5 horas no app (envolve a sua status line).</td></tr>
+                <tr><td><code>/ai-chat-center:cc terminal on</code></td><td>Libera o modo terminal. Ligado por padrão.</td></tr>
+                <tr><td><code>/ai-chat-center:cc updates on</code></td><td>Procura versão nova uma vez por dia. Ligado por padrão.</td></tr>
+              </tbody>
+            </table>
+            <p class="note">Cada opção também aceita <code>off</code>. Atualização, solução de problemas e desinstalação estão no <a href="https://github.com/marcelod/ai-chat-center/blob/main/README.pt-BR.md">README em português</a>.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="privacy" aria-labelledby="privacy-title">
+      <div class="wrap">
+        <span class="eyebrow">Privacidade e confiança</span>
+        <h2 id="privacy-title">O que ele pode fazer, e no que ele mexe</h2>
+        <p class="section-intro">O hub só escuta em 127.0.0.1 e o plugin não lê credenciais. Ele só usa a rede para procurar versão nova, uma vez por dia: instalado do GitHub, ele baixa o pequeno <code>plugin.json</code> do plugin no GitHub, sem credenciais e sem nada sobre as suas sessões. <code>/ai-chat-center:cc updates off</code>, Configurações → Plugin ou <code>AI_CHAT_CENTER_NO_UPDATE_CHECK=1</code> desliga isso.</p>
+        <ul class="trust">
+          <li class="caution"><strong>Mensagens do app têm a mesma autoridade que digitar no terminal</strong> com as mesmas regras de permissão, exceto que nunca respondem a algo que o Claude perguntou no terminal. Isso depende do comportamento do modelo.</li>
+          <li class="caution"><strong>O modo terminal é o teclado</strong> Nele, o app consegue aprovar permissões e rodar tudo o que a sessão roda. Ele vem ligado; só um comando digitado num terminal muda isso.</li>
+          <li class="caution"><strong>Um agendamento roda código depois, sozinho</strong> Salvar um pede confirmação; os agendamentos são assinados, e um que foi alterado fora do app nunca roda.</li>
+          <li><strong>O link do app leva um token</strong> Ele muda a cada início do hub e sai da barra de endereço quando o app carrega. O Claude Code o grava na transcrição da sessão, então uma transcrição exportada o leva até o hub reiniciar.</li>
+          <li><strong>As mensagens são assinadas</strong> com um segredo criado uma vez por instalação, e só as válidas são entregues. Uma chave por conexão permite ao Claude distinguir uma mensagem real do app de um texto que só se parece com uma.</li>
+          <li><strong>Recomendado</strong> Acrescente <code>"Read(~/.ai-chat-center/**)"</code> e <code>"Edit(~/.ai-chat-center/**)"</code> em <code>permissions.deny</code> no <code>~/.claude/settings.json</code>.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="why" aria-labelledby="why-title">
+      <div class="wrap personal">
+        <span class="eyebrow">Por que eu fiz isto</span>
+        <h2 id="why-title">Uma nota pessoal</h2>
+        <!-- RASCUNHO: escrito para o autor reescrever com as próprias palavras. -->
+        <blockquote>
+          <p>Eu fiz o AI Chat Center para mim. Costumo ter várias sessões do Claude Code rodando ao mesmo tempo, algumas longas, e queria um lugar só para ver qual delas está esperando por mim e responder, do jeito que respondo mensagens num app de chat.</p>
+          <p>Desde que comecei a usar, quase não abro mais o VS Code, e estou gostando de trabalhar assim. É só a minha experiência, não um conselho: as ferramentas que você usa hoje podem servir melhor para você, e o app funciona ao lado delas de qualquer jeito.</p>
+          <p>Estou compartilhando como está, com o que funciona e o que não funciona escrito aí em cima. Relatos de quem usa macOS e Windows são especialmente bem-vindos.</p>
+        </blockquote>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <ul>
+        <li><a href="https://github.com/marcelod/ai-chat-center">Código no GitHub</a></li>
+        <li><a href="https://github.com/marcelod/ai-chat-center/blob/main/CHANGELOG.md">Changelog (em inglês)</a></li>
+        <li><a href="https://github.com/marcelod/ai-chat-center/issues">Issues</a></li>
+        <li><a href="https://github.com/marcelod/ai-chat-center/blob/main/LICENSE">Licença MIT</a></li>
+        <li><a href="../" hreflang="en" lang="en">English</a></li>
+      </ul>
+      <p>Versão 0.11.10. Projeto independente, sem vínculo com a Anthropic e sem endosso dela. Claude e Claude Code são produtos da Anthropic.</p>
+      <p>Sem cookies, sem analytics, sem requisições a terceiros nesta página.</p>
+    </div>
+  </footer>
+</body>
+</html>

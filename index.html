@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI Chat Center: follow and reply to your Claude Code sessions from one chat window</title>
+  <meta name="description" content="A Claude Code plugin with a small local web app, in the style of WhatsApp. Open source, runs on your computer. What works, what doesn't and what is still being tested, per system.">
+  <link rel="canonical" href="https://marcelod.github.io/ai-chat-center-site/">
+  <link rel="alternate" hreflang="en" href="https://marcelod.github.io/ai-chat-center-site/">
+  <link rel="alternate" hreflang="pt-BR" href="https://marcelod.github.io/ai-chat-center-site/pt-BR/">
+  <link rel="alternate" hreflang="x-default" href="https://marcelod.github.io/ai-chat-center-site/">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f4f5f7" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0e1015" media="(prefers-color-scheme: dark)">
+  <link rel="icon" type="image/svg+xml" href="assets/brand/logo.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/brand/logo-32.png">
+  <link rel="apple-touch-icon" href="assets/brand/icon-192.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="AI Chat Center">
+  <meta property="og:title" content="AI Chat Center">
+  <meta property="og:description" content="Follow and reply to your Claude Code sessions from one chat window. Open source, runs on your computer.">
+  <meta property="og:url" content="https://marcelod.github.io/ai-chat-center-site/">
+  <meta property="og:image" content="https://marcelod.github.io/ai-chat-center-site/assets/img/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="The AI Chat Center logo, a chat bubble inside a blue and violet C, next to the name and one line about the plugin.">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="pt_BR">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="AI Chat Center">
+  <meta name="twitter:description" content="Follow and reply to your Claude Code sessions from one chat window. Open source, runs on your computer.">
+  <meta name="twitter:image" content="https://marcelod.github.io/ai-chat-center-site/assets/img/og-image.png">
+  <link rel="preload" href="assets/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/site.css">
+  <script src="assets/js/site.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="./">
+        <img src="assets/brand/logo.svg" width="30" height="30" alt="">
+        <span>AI Chat Center</span>
+      </a>
+      <nav class="site-nav" aria-label="Sections">
+        <ul>
+          <li><a href="#what">What it's for</a></li>
+          <li><a href="#features">Features</a></li>
+          <li><a href="#use">How to use</a></li>
+          <li><a href="#status">What works</a></li>
+          <li><a href="#install">Install</a></li>
+          <li><a href="#privacy">Privacy</a></li>
+        </ul>
+      </nav>
+      <a class="lang-switch" href="pt-BR/" hreflang="pt-BR" lang="pt-BR">Português</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="wrap">
+        <div>
+          <img class="hero-logo" src="assets/brand/logo.svg" width="72" height="72" alt="">
+          <h1 id="hero-title"><span class="grad">AI Chat Center</span></h1>
+          <p class="tagline">Follow and reply to your Claude Code sessions from one chat window.</p>
+          <p class="lede">A Claude Code plugin with a small local web app, in the style of WhatsApp. Keep an eye on long tasks, answer when Claude is done, and start or resume sessions without opening a terminal. Everything runs on your computer.</p>
+          <p class="lede">It is a personal open-source tool: built first for my own use of Claude Code, and shared as it is. This page says plainly what works, what doesn't and what is still being tested.</p>
+          <div class="actions">
+            <a class="button primary" href="#install">Install</a>
+            <a class="button" href="#status">What works on your system</a>
+            <a class="button" href="https://github.com/marcelod/ai-chat-center">GitHub</a>
+          </div>
+          <ul class="facts">
+            <li>Version 0.11.10</li>
+            <li>MIT license</li>
+            <li>Claude Code only</li>
+            <li>English and Brazilian Portuguese</li>
+          </ul>
+        </div>
+        <figure>
+          <img class="slot" src="assets/img/hero.webp" width="1600" height="1000" alt="Illustration: several chat conversations with an AI assistant gathered in one calm app window.">
+        </figure>
+      </div>
+    </section>
+
+    <section id="what" aria-labelledby="what-title">
+      <div class="wrap">
+        <span class="eyebrow">The idea</span>
+        <h2 id="what-title">What it's for</h2>
+        <div class="split">
+          <div class="prose">
+            <p>Claude Code sessions run in terminals, and a long task often ends, or stops to wait for you, while you are looking at something else. AI Chat Center puts every connected session in one chat window, like a messaging app: each session is a conversation, with its messages, Claude's replies, the actions it ran and the agents it talked to.</p>
+            <p>You can see at a glance which session is working, which is idle and which is waiting for you, and answer from the app. A message you send while Claude works waits in a queue and is delivered when the turn ends. From the same window you can start, resume and stop background sessions, so many tasks don't need a terminal at all.</p>
+          </div>
+          <div class="panel">
+            <h3>It adds to what you use, it doesn't replace it</h3>
+            <p>You keep your terminal, your editor and the other ways you already use Claude Code. Sessions stay ordinary Claude Code sessions: the app reads what Claude Code already writes, and a message from the app reaches Claude as if you had typed it in the terminal. Close the app and your sessions go on as before.</p>
+            <p class="note">There is no account, no database and no cloud service behind it.</p>
+          </div>
+        </div>
+        <figure class="video demo">
+          <video controls muted loop playsinline preload="none" width="1280" height="720" poster="assets/video/demo-poster.webp" aria-label="Demo: connecting a session with /cc, the app opening, and replying to Claude from the app.">
+            <source src="assets/video/demo.webm" type="video/webm">
+            <source src="assets/video/demo.mp4" type="video/mp4">
+          </video>
+          <figcaption>A short demo, recorded with made-up sessions: connect a session with <code>/cc</code>, follow it in the app and reply.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="features" aria-labelledby="features-title">
+      <div class="wrap">
+        <span class="eyebrow">Features</span>
+        <h2 id="features-title">What it does</h2>
+        <p class="section-intro">The main parts of the app. Where a feature depends on your system, the line under it says so; the <a href="#status">status table</a> has the details.</p>
+
+        <article class="feature">
+          <div class="feature-text">
+            <h3>Every connected session in one window</h3>
+            <p>Messages, replies, the actions Claude ran and the agents it talked to. Search, rename, pin, and group conversations by project.</p>
+          </div>
+          <figure>
+            <img class="slot" src="assets/img/screenshot-conversations.png" width="1440" height="900" loading="lazy" alt="Screenshot: the conversation list next to an open conversation with Claude.">
+          </figure>
+        </article>
+
+        <article class="feature">
+          <div class="feature-text">
+            <h3>Reply while Claude works</h3>
+            <p>Messages sent while Claude works wait in a queue and are delivered when the turn ends, or right away with "Send now". Attach files and images, use quick replies, and, if you turn it on, answer Claude's multiple-choice questions from the app.</p>
+          </div>
+          <div class="feature-media">
+            <figure class="video">
+              <video controls muted loop playsinline preload="none" width="1280" height="720" poster="assets/video/reply-poster.webp" aria-label="Clip: a message sent while Claude works waits in the queue and is delivered when the turn ends.">
+                <source src="assets/video/reply.webm" type="video/webm">
+                <source src="assets/video/reply.mp4" type="video/mp4">
+              </video>
+            </figure>
+            <figure>
+              <img class="slot" src="assets/img/screenshot-conversation.png" width="1440" height="900" loading="lazy" alt="Screenshot: a conversation with Claude's replies, the actions it ran and a queued message.">
+            </figure>
+          </div>
+        </article>
+
+        <article class="feature">
+          <div class="feature-text">
+            <h3>Two conversations side by side</h3>
+            <p>Drag one from the list onto the open conversation, or choose "Open beside" in its ⋮ menu. A narrow window shows one at a time.</p>
+            <p class="platforms">New in 0.11.7, still being tested.</p>
+          </div>
+          <figure>
+            <img class="slot" src="assets/img/screenshot-side-by-side.png" width="1440" height="900" loading="lazy" alt="Screenshot: two conversations open side by side with a divider between them.">
+          </figure>
+        </article>
+
+        <article class="feature">
+          <div class="feature-text">
+            <h3>Background sessions</h3>
+            <p>Start, resume, stop and remove Claude Code background sessions from the app, in any folder under your home folder, optionally in their own git worktree or from one of your agents or skills. Run slash commands in them and switch model, effort and permission mode.</p>
+            <p class="platforms">On Windows, slash commands, model, effort and permission mode switching and skills as templates are not available yet.</p>
+          </div>
+          <div class="feature-media">
+            <figure class="video">
+              <video controls muted loop playsinline preload="none" width="1280" height="720" poster="assets/video/background-poster.webp" aria-label="Clip: starting a new background session with the + button and sending it a first task.">
+                <source src="assets/video/background.webm" type="video/webm">
+                <source src="assets/video/background.mp4" type="video/mp4">
+              </video>
+            </figure>
+            <figure>
+              <img class="slot" src="assets/img/screenshot-background.png" width="1440" height="900" loading="lazy" alt="Screenshot: the new session dialog with a folder, a model and an initial permission mode.">
+            </figure>
+          </div>
+        </article>
+
+        <article class="feature">
+          <div class="feature-text">
+            <h3>Terminal mode</h3>
+            <p>A background session's real Claude Code screen inside the app. Every key goes straight to it: approvals, Esc, Tab and every slash command work as in a terminal. Only the app's token and keys are masked.</p>
+            <p class="platforms">Background sessions only, on Linux and macOS. Not available on Windows yet.</p>
+          </div>
+          <figure class="video">
+            <video controls muted loop playsinline preload="none" width="1280" height="720" poster="assets/video/terminal-poster.webp" aria-label="Clip: switching a conversation from chat to terminal mode and approving a permission prompt there.">
+              <source src="assets/video/terminal.webm" type="video/webm">
+              <source src="assets/video/terminal.mp4" type="video/mp4">
+            </video>
+          </figure>
+        </article>
+
+        <article class="feature">
+          <div class="feature-text">
+            <h3>Session state and overview</h3>
+            <p>Each session shows whether it is working, idle or waiting for you. An overview panel lists them all, and the app can show browser notifications if you want them.</p>
+          </div>
+          <figure>
+            <img class="slot" src="assets/img/screenshot-overview.png" width="1440" height="900" loading="lazy" alt="Screenshot: the overview panel listing sessions as working, idle or waiting.">
+          </figure>
+        </article>
+
+        <article class="feature">
+          <div class="feature-text">
+            <h3>Schedules</h3>
+            <p>Tasks Claude runs on this computer every day, on chosen weekdays or once a month, in a folder, with a model, an effort and either Automatic or Ask everything permissions. Each run is a background session kept as a conversation. "Configure with Claude" lets you describe the task in a chat; nothing runs until you confirm it.</p>
+            <p class="platforms">The computer's scheduler wakes the app: systemd or cron on Linux, launchd on macOS, Task Scheduler on Windows (experimental). Runs need the computer on and awake.</p>
+          </div>
+          <div class="feature-media">
+            <figure class="video">
+              <video controls muted loop playsinline preload="none" width="1280" height="720" poster="assets/video/schedules-poster.webp" aria-label="Clip: creating a daily schedule, confirming it, and opening the conversation of a run.">
+                <source src="assets/video/schedules.webm" type="video/webm">
+                <source src="assets/video/schedules.mp4" type="video/mp4">
+              </video>
+            </figure>
+            <figure>
+              <img class="slot" src="assets/img/screenshot-schedules.png" width="1440" height="900" loading="lazy" alt="Screenshot: the schedules page with a few schedules and the run history of one.">
+            </figure>
+          </div>
+        </article>
+
+        <article class="feature">
+          <div class="feature-text">
+            <h3>Backgrounds and scenes</h3>
+            <p>Pick a theme and give each conversation a background: a color, a gradient, an image, or a scene that changes as the context fills up: weather that turns stormy, a city that ends in an alien invasion, a desk that gets messy, an aquarium, an office or a mine. Scenes also show working subagents and react to compaction, a waiting question or a cold cache.</p>
+          </div>
+          <figure>
+            <img class="slot" src="assets/img/screenshot-scenes.png" width="1440" height="900" loading="lazy" alt="Screenshot: a conversation with an animated scene in the background.">
+          </figure>
+        </article>
+
+        <h3>And also</h3>
+        <ul class="more">
+          <li><strong>Side panel</strong> The files Claude mentions, the session's folder, its subagents and its terminal screen.</li>
+          <li><strong>Export</strong> A conversation as Markdown or PDF.</li>
+          <li><strong>5-hour usage</strong> Optional, with <code>usage on</code>: your usage and the context percentage in the app.</li>
+          <li><strong>Updates</strong> The app tells you when a new version is available, with an Update button.</li>
+          <li><strong>Two languages</strong> The app is in English and Brazilian Portuguese.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="use" aria-labelledby="use-title">
+      <div class="wrap">
+        <span class="eyebrow">How to use</span>
+        <h2 id="use-title">From install to your first reply</h2>
+        <ol class="steps">
+          <li>
+            <h3>Install the plugin</h3>
+            <p>Two commands in Claude Code, then turn on automatic updates. See <a href="#install">Install</a>.</p>
+          </li>
+          <li>
+            <h3>Type <code>/cc</code> in a session</h3>
+            <p>It connects the session and opens the app. The link appears in the terminal; Claude never repeats it.</p>
+          </li>
+          <li>
+            <h3>Follow and reply</h3>
+            <p>The session shows up as a conversation. Write while Claude works: the message waits for the turn to end, or goes now with "Send now".</p>
+          </li>
+          <li>
+            <h3>Start sessions from the app</h3>
+            <p>The <strong>+</strong> button starts a background session in a folder; a conversation's ⋮ menu has Resume, Stop and Open in terminal.</p>
+          </li>
+          <li>
+            <h3>Turn on what you need</h3>
+            <p>Settings → Plugin shows the <code>/cc</code> options (answering questions from the app, terminal mode, the 5-hour usage…) with the command to type for each. Schedules are behind the alarm clock button.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="how" aria-labelledby="how-title">
+      <div class="wrap">
+        <span class="eyebrow">How it works</span>
+        <h2 id="how-title">A plugin and a small local server</h2>
+        <ol class="steps">
+          <li>
+            <h3>The hub</h3>
+            <p><code>/cc</code> starts a local server, the hub, on 127.0.0.1. It reads the transcripts Claude Code already writes, asks <code>claude agents</code> for each session's state and pushes changes to the app.</p>
+          </li>
+          <li>
+            <h3>Signed messages</h3>
+            <p>A message you send from the app is signed by the hub and put in the session's inbox under <code>~/.ai-chat-center</code>.</p>
+          </li>
+          <li>
+            <h3>The waiter</h3>
+            <p>A small process per session checks the signature and hands the message to Claude when the turn ends, as if you had typed it.</p>
+          </li>
+        </ol>
+        <figure>
+          <img class="slot" src="assets/img/how-it-works.webp" width="1600" height="700" loading="lazy" alt="Illustration: a terminal, a small local server and a chat window connected in a loop on one computer.">
+        </figure>
+      </div>
+    </section>
+
+    <section id="status" aria-labelledby="status-title">
+      <div class="wrap">
+        <span class="eyebrow">Honest status</span>
+        <h2 id="status-title">What works, what doesn't, what is being tested</h2>
+        <p class="section-intro">As of version 0.11.10 (December 2026). AI Chat Center is built and used every day on Linux. The automated tests also run on macOS and Windows, but very little has been tried by a person on those systems. If you use it there, a report of what happened, good or bad, helps a lot: <a href="https://github.com/marcelod/ai-chat-center/issues">open an issue</a>.</p>
+
+        <ul class="glance">
+          <li>
+            <h3>Linux</h3>
+            <span class="st st-works">Works</span>
+            <p>Where it is built and used daily. The newest features are still being confirmed in use (list below).</p>
+          </li>
+          <li>
+            <h3>macOS</h3>
+            <span class="st st-untested">Not tested on a real machine</span>
+            <p>Everything is built for macOS and the automated tests run there, but it has not been run on a real Mac yet.</p>
+          </li>
+          <li>
+            <h3>Windows</h3>
+            <span class="st st-off">Partly available</span>
+            <p>Chat, background sessions and schedules (experimental) are built; several features are not available yet. Apart from the automated tests, there has been one first install test on a real PC.</p>
+          </li>
+        </ul>
+
+        <h3>Legend</h3>
+        <ul class="legend">
+          <li><span class="st st-works">Works</span><span class="why">Used regularly on this system, and working.</span></li>
+          <li><span class="st st-little">Should work, little tested</span><span class="why">Tried only a little on this system, or new and not yet confirmed in daily use.</span></li>
+          <li><span class="st st-untested">Not tested on a real machine</span><span class="why">Built for this system and covered by the automated tests, but nobody has used it there yet.</span></li>
+          <li><span class="st st-off">Not available yet</span><span class="why">Turned off on this system for now.</span></li>
+        </ul>
+
+        <div class="table-wrap">
+          <table class="status">
+            <caption>Status per feature and system, version 0.11.10. Sources: the plugin's README, changelog and test notes.</caption>
+            <thead>
+              <tr>
+                <th scope="col">Feature</th>
+                <th scope="col">Linux</th>
+                <th scope="col">macOS</th>
+                <th scope="col">Windows</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Connect a session with <code>/cc</code> and chat (messages, actions, queue, "Send now")</th>
+                <td data-label="Linux"><span class="st st-works">Works</span></td>
+                <td data-label="macOS"><span class="st st-untested">Not tested on a real machine</span></td>
+                <td data-label="Windows"><span class="st st-untested">Not tested on a real machine</span><small>Needs Node.js on the PATH that Claude Code sees.</small></td>
+              </tr>
+              <tr>
+                <th scope="row">The app in its own window, with a menu shortcut (<code>window on</code>)</th>
+                <td data-label="Linux"><span class="st st-works">Works</span><small>The shortcut assumes Chrome's "Default" profile.</small></td>
+                <td data-label="macOS"><span class="st st-untested">Not tested on a real machine</span></td>
+                <td data-label="Windows"><span class="st st-little">Should work, little tested</span><small>Worked in the first test on a real PC, after installing Node.js and fixing the PATH.</small></td>
+              </tr>
+              <tr>
+                <th scope="row">Opening the app without Chrome, Chromium or Edge</th>
+                <td data-label="Linux"><span class="st st-works">Works</span></td>
+                <td data-label="macOS"><span class="st st-untested">Not tested on a real machine</span><small>Opens in Safari (16.4 or newer).</small></td>
+                <td data-label="Windows"><span class="st st-untested">Not tested on a real machine</span></td>
+              </tr>
+              <tr>
+                <th scope="row">Two conversations side by side</th>
+                <td data-label="Linux"><span class="st st-little">Should work, little tested</span><small>New in 0.11.7.</small></td>
+                <td data-label="macOS"><span class="st st-untested">Not tested on a real machine</span></td>
+                <td data-label="Windows"><span class="st st-untested">Not tested on a real machine</span></td>
+              </tr>
+              <tr>
+                <th scope="row">Session state, overview panel, browser notifications</th>
+                <td data-label="Linux"><span class="st st-works">Works</span></td>
+                <td data-label="macOS"><span class="st st-untested">Not tested on a real machine</span></td>
+                <td data-label="Windows"><span class="st st-untested">Not tested on a real machine</span></td>
+              </tr>
+              <tr>
+                <th scope="row">Background sessions: start, resume, stop, remove</th>
+                <td data-label="Linux"><span class="st st-works">Works</span><small>Resuming when the session's folder was deleted is new in 0.11.10.</small></td>
+                <td data-label="macOS"><span class="st st-untested">Not tested on a real machine</span></td>
+                <td data-label="Windows"><span class="st st-untested">Not tested on a real machine</span><small>A session can't start in a network folder.</small></td>
+              </tr>
+              <tr>
+                <th scope="row">Slash commands, model and effort from the app</th>
+                <td data-label="Linux"><span class="st st-works">Works</span></td>
+                <td data-label="macOS"><span class="st st-untested">Not tested on a real machine</span></td>
+                <td data-label="Windows"><span class="st st-off">Not available yet</span></td>
+              </tr>
+              <tr>
+                <th scope="row">Switching the permission mode from the app</th>
+                <td data-label="Linux"><span class="st st-works">Works</span></td>
+                <td data-label="macOS"><span class="st st-untested">Not tested on a real machine</span></td>
+                <td data-label="Windows"><span class="st st-off">Not available yet</span></td>
+              </tr>
+              <tr>
+                <th scope="row">Terminal mode and the session screen</th>
+                <td data-label="Linux"><span class="st st-works">Works</span><small>Small drawing glitches now and then.</small></td>
+                <td data-label="macOS"><span class="st st-untested">Not tested on a real machine</span></td>
+                <td data-label="Windows"><span class="st st-off">Not available yet</span></td>
+              </tr>
+              <tr>
+                <th scope="row">Open a session in a terminal window</th>
+                <td data-label="Linux"><span class="st st-works">Works</span></td>
+                <td data-label="macOS"><span class="st st-untested">Not tested on a real machine</span></td>
+                <td data-label="Windows"><span class="st st-untested">Not tested on a real machine</span></td>
+              </tr>
+              <tr>
+                <th scope="row">New session from one of your agents</th>
+                <td data-label="Linux"><span class="st st-works">Works</span></td>
+                <td data-label="macOS"><span class="st st-untested">Not tested on a real machine</span></td>
+                <td data-label="Windows"><span class="st st-untested">Not tested on a real machine</span></td>
+              </tr>
+              <tr>
+                <th scope="row">New session from one of your skills</th>
+                <td data-label="Linux"><span class="st st-works">Works</span></td>
+                <td data-label="macOS"><span class="st st-untested">Not tested on a real machine</span></td>
+                <td data-label="Windows"><span class="st st-off">Not available yet</span></td>
+              </tr>
+              <tr>
+                <th scope="row">Schedules</th>
+                <td data-label="Linux"><span class="st st-works">Works</span><small>Tried with a systemd user timer. Running a schedule by hand to cover a missed run is new in 0.11.5.</small></td>
+                <td data-label="macOS"><span class="st st-untested">Not tested on a real machine</span><small>Uses launchd.</small></td>
+                <td data-label="Windows"><span class="st st-untested">Not tested on a real machine</span><small>Experimental (Task Scheduler).</small></td>
+              </tr>
+              <tr>
+                <th scope="row">Multiple-choice answers, attachments, quick replies</th>
+                <td data-label="Linux"><span class="st st-works">Works</span></td>
+                <td data-label="macOS"><span class="st st-untested">Not tested on a real machine</span></td>
+                <td data-label="Windows"><span class="st st-untested">Not tested on a real machine</span></td>
+              </tr>
+              <tr>
+                <th scope="row">Search, export, themes, backgrounds and scenes</th>
+                <td data-label="Linux"><span class="st st-works">Works</span></td>
+                <td data-label="macOS"><span class="st st-untested">Not tested on a real machine</span></td>
+                <td data-label="Windows"><span class="st st-untested">Not tested on a real machine</span></td>
+              </tr>
+              <tr>
+                <th scope="row">5-hour usage in the app (<code>usage on</code>)</th>
+                <td data-label="Linux"><span class="st st-works">Works</span></td>
+                <td data-label="macOS"><span class="st st-untested">Not tested on a real machine</span></td>
+                <td data-label="Windows"><span class="st st-untested">Not tested on a real machine</span><small>Your status line runs in Git Bash or PowerShell.</small></td>
+              </tr>
+              <tr>
+                <th scope="row">New version notice and the Update button</th>
+                <td data-label="Linux"><span class="st st-works">Works</span></td>
+                <td data-label="macOS"><span class="st st-untested">Not tested on a real machine</span></td>
+                <td data-label="Windows"><span class="st st-untested">Not tested on a real machine</span></td>
+              </tr>
+              <tr>
+                <th scope="row">Using the app from a phone or another device</th>
+                <td data-label="Linux"><span class="st st-off">Not available yet</span><small>Planned, never tested. Today the app is reachable only from the computer it runs on.</small></td>
+                <td data-label="macOS"><span class="st st-off">Not available yet</span></td>
+                <td data-label="Windows"><span class="st st-off">Not available yet</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="two-col">
+          <div class="card" id="testing">
+            <h3>Being tested now, or not ready yet</h3>
+            <ul>
+              <li>Resuming a conversation whose folder or worktree was deleted, and the app always finding Claude Code by its full path (0.11.10).</li>
+              <li>The optional question before resuming with a cold cache (0.11.9).</li>
+              <li>On Linux, the pairing code that opens the app only working for your own account (0.11.8).</li>
+              <li>Two conversations side by side (0.11.7).</li>
+              <li>Running a schedule by hand to cover a missed run (0.11.5).</li>
+              <li>The Plugin section in Settings (0.11.4).</li>
+              <li>The explanation when Claude Code refuses a background session in your home folder (0.11.3).</li>
+              <li>On macOS: the app shortcut, opening the app in Safari, slash commands, terminal mode and schedules with launchd.</li>
+              <li>On Windows: schedules with Task Scheduler, the 5-hour usage with Git Bash or PowerShell, and everything else on a real PC.</li>
+              <li>On Linux: <code>/cc</code> over SSH and under WSL.</li>
+              <li>Using the app from a phone or another device: planned, not ready and never tested.</li>
+            </ul>
+          </div>
+          <div class="card" id="limits">
+            <h3>Known limits</h3>
+            <ul>
+              <li>Permission prompts are approved in the terminal or in terminal mode, not in chat mode.</li>
+              <li>A multiple-choice question from a turn you started in the terminal is answered in the terminal, and a terminal window's permission mode is switched there (Shift+Tab).</li>
+              <li>App messages wait for the turn to end (unless sent with "Send now"). After a session sits idle for more than 24 hours, they wait for its next turn.</li>
+              <li>After <code>/compact</code>, Claude may forget the connection: run <code>/cc</code> again.</li>
+              <li>The app is reachable only from this computer, not from a phone. Claude Code only, for now.</li>
+              <li>Schedules need the computer on and awake. On Linux the systemd user timer works only while your user session runs (or with lingering on).</li>
+              <li>If the browser crashes, <code>/cc</code> may not open a window for up to 150 seconds. A plain browser tab with the app counts as an open window, and Chrome may not bring the window to the front.</li>
+              <li>"Open in terminal" reports success as soon as the terminal starts; if the terminal fails, nothing appears.</li>
+              <li>Search across conversations does not include recaps (search inside a conversation does).</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="install" aria-labelledby="install-title">
+      <div class="wrap">
+        <span class="eyebrow">Install</span>
+        <h2 id="install-title">Install</h2>
+        <div class="install-grid">
+          <div>
+            <h3>Requirements</h3>
+            <ul class="req">
+              <li><strong>Claude Code 2.1.333 or newer.</strong> Background sessions use <code>claude --bg</code>, <code>claude agents</code> and <code>claude attach</code>.</li>
+              <li><strong>Node.js 18 or newer on the PATH that Claude Code sees.</strong> Without it, every prompt shows a hook error. On Windows, the native Claude Code installer does not install Node: install it (<code>winget install OpenJS.NodeJS.LTS</code>), then reopen every terminal and editor.</li>
+              <li><strong>A browser:</strong> Safari 16.4 or newer, or any current browser. Chrome, Chromium or Edge open the app in its own window; any other browser opens a tab.</li>
+            </ul>
+          </div>
+          <div>
+            <h3>In Claude Code</h3>
+            <div class="code-block" data-copy-label="install commands">
+<pre><code>/plugin marketplace add marcelod/ai-chat-center
+/plugin install ai-chat-center@ai-chat-center</code></pre>
+            </div>
+            <p>Then turn on automatic updates: <code>/plugin</code> → <strong>Marketplaces</strong> → <strong>ai-chat-center</strong> → enable auto-update. Type <code>/cc</code> in a session.</p>
+            <table class="cmd-table">
+              <thead>
+                <tr><th scope="col">Command</th><th scope="col">What it does</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><code>/cc</code></td><td>Connects (or reconnects) the session and opens the app.</td></tr>
+                <tr><td><code>/ai-chat-center:cc off</code></td><td>Disconnects the session. Messages not yet delivered are discarded.</td></tr>
+                <tr><td><code>/ai-chat-center:cc answers on</code></td><td>Lets the app answer Claude's multiple-choice questions, confirmations included. Off by default.</td></tr>
+                <tr><td><code>/ai-chat-center:cc window on</code></td><td>Opens the app in its own window on every <code>/cc</code>. On by default.</td></tr>
+                <tr><td><code>/ai-chat-center:cc usage on</code></td><td>Shows your 5-hour usage in the app (wraps your status line).</td></tr>
+                <tr><td><code>/ai-chat-center:cc terminal on</code></td><td>Allows terminal mode. On by default.</td></tr>
+                <tr><td><code>/ai-chat-center:cc updates on</code></td><td>Looks for a new version once a day. On by default.</td></tr>
+              </tbody>
+            </table>
+            <p class="note">Each option also takes <code>off</code>. Updating, troubleshooting and uninstalling are in the <a href="https://github.com/marcelod/ai-chat-center#readme">README</a>.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="privacy" aria-labelledby="privacy-title">
+      <div class="wrap">
+        <span class="eyebrow">Privacy and trust</span>
+        <h2 id="privacy-title">What it can do, and what it touches</h2>
+        <p class="section-intro">The hub listens only on 127.0.0.1 and the plugin reads no credentials. It goes to the network only to look for a new version, once a day: installed from GitHub, it downloads the plugin's small <code>plugin.json</code> from GitHub, with no credentials and nothing about your sessions. <code>/ai-chat-center:cc updates off</code>, Settings → Plugin or <code>AI_CHAT_CENTER_NO_UPDATE_CHECK=1</code> turns that off.</p>
+        <ul class="trust">
+          <li class="caution"><strong>App messages have the same authority as typing in the terminal</strong> under the same permission rules, except that they never answer something Claude asked in the terminal. This relies on the model's behavior.</li>
+          <li class="caution"><strong>Terminal mode is the keyboard</strong> In it, the app can approve permissions and run anything the session can. It is on by default; only a command typed in a terminal changes that.</li>
+          <li class="caution"><strong>A schedule runs code later, on its own</strong> Saving one asks for confirmation; schedules are signed, and one changed outside the app never runs.</li>
+          <li><strong>The app link carries a token</strong> It changes every time the hub starts and is removed from the address bar when the app loads. Claude Code saves it in the session transcript, so an exported transcript carries it until the hub restarts.</li>
+          <li><strong>Messages are signed</strong> with a secret made once per install, and only valid ones are delivered. A per-connection key lets Claude tell real app messages from text that only looks like one.</li>
+          <li><strong>Recommended</strong> Add <code>"Read(~/.ai-chat-center/**)"</code> and <code>"Edit(~/.ai-chat-center/**)"</code> to <code>permissions.deny</code> in <code>~/.claude/settings.json</code>.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="why" aria-labelledby="why-title">
+      <div class="wrap personal">
+        <span class="eyebrow">Why I made this</span>
+        <h2 id="why-title">A personal note</h2>
+        <!-- DRAFT: written for the author to rewrite in his own words. -->
+        <blockquote>
+          <p>I made AI Chat Center for myself. I usually have several Claude Code sessions going at once, some of them long, and I wanted one place to see which one is waiting for me and to answer it, the way I answer messages in a chat app.</p>
+          <p>Since I started using it, I barely open VS Code anymore, and I'm enjoying working this way. That is just my experience, not advice: the tools you use today may suit you better, and this app works next to them anyway.</p>
+          <p>I'm sharing it as it is, with what works and what doesn't written down above. Reports from macOS and Windows are especially welcome.</p>
+        </blockquote>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <ul>
+        <li><a href="https://github.com/marcelod/ai-chat-center">Source on GitHub</a></li>
+        <li><a href="https://github.com/marcelod/ai-chat-center/blob/main/CHANGELOG.md">Changelog</a></li>
+        <li><a href="https://github.com/marcelod/ai-chat-center/issues">Issues</a></li>
+        <li><a href="https://github.com/marcelod/ai-chat-center/blob/main/LICENSE">MIT license</a></li>
+        <li><a href="pt-BR/" hreflang="pt-BR" lang="pt-BR">Português</a></li>
+      </ul>
+      <p>Version 0.11.10. Independent project, not affiliated with or endorsed by Anthropic. Claude and Claude Code are products of Anthropic.</p>
+      <p>No cookies, no analytics, no third-party requests on this page.</p>
+    </div>
+  </footer>
+</body>
+</html>
