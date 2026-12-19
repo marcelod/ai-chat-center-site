@@ -7,13 +7,13 @@ Para trocar: **sobrescreva os três arquivos** de cada vídeo com o mesmo nome. 
 ## Como o site mostra os vídeos
 
 - `<video muted loop playsinline preload="none" poster="…">` com `<source>` WebM e depois MP4.
-- Com JavaScript e sem "reduzir movimento" no sistema: o vídeo começa a tocar quando aparece na tela e pausa quando sai; os controles somem.
+- Com JavaScript e sem "reduzir movimento" no sistema: o vídeo começa a tocar quando aparece na tela e pausa quando sai; os controles continuam lá para pausar.
 - Com "reduzir movimento" ligado, ou sem JavaScript: o vídeo não toca sozinho e mostra os controles (play/pause).
 - `preload="none"`: nada é baixado antes de o vídeo aparecer na tela.
 
 ## Regras comuns
 
-- **Gravar só num hub de demonstração com dados inventados**, nunca das suas sessões reais (mesmo roteiro das capturas em [IMAGES.md](IMAGES.md#capturas-de-tela-do-app-reais)): `AI_CHAT_CENTER_HOME` e `AI_CHAT_CENTER_PORT` próprios, pastas `~/demo/...`, pedidos neutros, `claude --model haiku`. Nunca mostrar o link do app com o token, caminhos da sua máquina, nomes de projetos reais ou de empresas.
+- **Gravar só num ambiente de demonstração com dados inventados**, nunca das suas sessões reais: uma **conta de usuário separada no sistema**, como explicado em [IMAGES.md](IMAGES.md#capturas-de-tela-do-app-reais) (só `AI_CHAT_CENTER_HOME` não isola: o app ainda veria as sessões e as pastas da sua conta), pastas `~/demo/...`, pedidos neutros, `claude --model haiku`. Nunca mostrar o link do app com o token, caminhos da sua máquina, nomes de projetos reais ou de empresas.
 - **Idioma do app:** inglês (o mesmo vídeo serve às duas páginas). **Tema:** o mesmo das capturas.
 - **Resolução:** 1280 × 720 (16:9), **30 fps**. Gravar a janela do app em 1280 × 720 (ou 1920 × 1080 e reduzir na exportação).
 - **Duração:** 10 a 30 s. Cortes secos, sem música, **sem faixa de áudio**.

@@ -47,7 +47,7 @@
   --font-mono: ui-monospace, 'SFMono-Regular', 'Cascadia Mono', 'DejaVu Sans Mono', Menlo, Consolas, monospace;
   --radius: 14px;
   --shadow: 0 1px 2px rgb(20 22 28 / 6%), 0 8px 24px rgb(20 22 28 / 6%);
-  --brand-gradient: linear-gradient(100deg, #00b4e0 0%, #1d7bff 40%, #3a5bfe 65%, #7a18fe 100%);
+  --brand-gradient: linear-gradient(100deg, #007fae 0%, #1a6fe8 40%, #3a5bfe 65%, #7a18fe 100%);
   color-scheme: light dark;
 }
 
@@ -847,7 +847,7 @@ main > section {
   border-color: transparent;
 }
 
-.personal {
+.personal blockquote {
   max-width: 44em;
 }
 .personal blockquote {

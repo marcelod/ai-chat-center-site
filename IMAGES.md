@@ -79,12 +79,13 @@ Estas **não** devem ser geradas por IA: são **capturas de tela de verdade** do
 
 **Regra de privacidade:** tirar as capturas de um **hub de demonstração isolado, com dados inventados**, nunca das suas sessões reais. Nada de nomes de projetos reais, pastas da sua máquina, nomes de clientes ou empresas, ids de sessão, e-mails, o link do app (com o token) ou o conteúdo das suas conversas.
 
-Como montar o ambiente de demonstração (o mesmo de `docs/testing/release-checklist.md` do plugin):
+Como montar o ambiente de demonstração:
 
-1. Num terminal, defina uma pasta e uma porta só para a demonstração: `export AI_CHAT_CENTER_HOME=/tmp/acc-demo AI_CHAT_CENTER_PORT=7795` (ou outra porta livre), e use um usuário ou uma pasta pessoal de teste se possível, para que caminhos como `/home/<nome>` não apareçam.
-2. Crie pastas de projeto fictícias (por exemplo `~/demo/recipes-app`, `~/demo/weather-api`, `~/demo/blog`) e sessões curtas e baratas nelas (`claude --model haiku`), com pedidos neutros ("add a dark mode toggle", "write tests for the parser").
+1. **Use uma conta de usuário separada no sistema** (por exemplo um usuário `demo` no Linux), com o Claude Code e o plugin instalados nela. Só `AI_CHAT_CENTER_HOME` e `AI_CHAT_CENTER_PORT` **não bastam**: o hub pergunta ao `claude agents` por todas as sessões da conta, o painel geral lista sessões que nunca rodaram `/cc`, e o diálogo do **+** navega pela sua pasta pessoal. Numa conta separada, nada disso mostra as suas sessões, pastas ou nomes reais (o nome da conta também aparece em caminhos: escolha um nome neutro).
+2. Nessa conta, crie pastas de projeto fictícias (por exemplo `~/demo/recipes-app`, `~/demo/weather-api`, `~/demo/blog`) e sessões curtas e baratas nelas (`claude --model haiku`), com pedidos neutros ("add a dark mode toggle", "write tests for the parser").
 3. Conecte com `/cc` e use o app normalmente para criar o estado de cada captura.
-4. Ao terminar, remova as sessões de teste (`claude rm`) e os agendamentos de teste no app.
+4. Antes de publicar, confira cada captura com zoom: nenhum caminho, nome ou texto da sua conta real.
+5. Ao terminar, remova as sessões de teste (`claude rm`) e os agendamentos de teste no app.
 
 Comuns a todas as capturas:
 

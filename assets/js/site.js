@@ -27,7 +27,7 @@
     });
   }
 
-  // Clips: play while in view, only when motion is welcome; otherwise keep the player controls.
+  // Clips: play while in view, only when motion is welcome. The player controls always stay, so a clip can be paused.
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var videos = Array.prototype.slice.call(document.querySelectorAll('.video video'));
 
@@ -45,7 +45,6 @@
         }
       });
     });
-    if (!reduce) video.removeAttribute('controls');
   });
 
   if (reduce || !('IntersectionObserver' in window)) return;

@@ -95,8 +95,8 @@
           </div>
           <div class="panel">
             <h3>Soma ao que você usa, não substitui</h3>
-            <p>Você continua com o seu terminal, o seu editor e as outras formas como já usa o Claude Code. As sessões continuam sendo sessões comuns do Claude Code: o app lê o que o Claude Code já grava, e uma mensagem do app chega ao Claude como se você a tivesse digitado no terminal. Feche o app e as suas sessões seguem como antes.</p>
-            <p class="note">Não há conta, banco de dados nem serviço na nuvem por trás.</p>
+            <p>Você continua com o seu terminal, o seu editor e as outras formas como já usa o Claude Code. As sessões continuam sendo sessões comuns do Claude Code: o app lê o que o Claude Code já grava, e uma mensagem do app chega ao Claude como se você a tivesse digitado no terminal.</p>
+            <p class="note">Não há banco de dados nem serviço na nuvem por trás.</p>
           </div>
         </div>
         <figure class="video demo">
@@ -318,7 +318,7 @@
         <ul class="legend">
           <li><span class="st st-works">Funciona</span><span class="why">Usado com frequência neste sistema, e funcionando.</span></li>
           <li><span class="st st-little">Deve funcionar, pouco testado</span><span class="why">Experimentado só um pouco neste sistema, ou novo e ainda não confirmado no uso do dia a dia.</span></li>
-          <li><span class="st st-untested">Não testado numa máquina real</span><span class="why">Feito para este sistema e coberto pelos testes automáticos, mas ninguém usou lá ainda.</span></li>
+          <li><span class="st st-untested">Não testado numa máquina real</span><span class="why">Feito para este sistema, e os testes automáticos rodam nele, mas ninguém experimentou este recurso lá num computador de verdade ainda.</span></li>
           <li><span class="st st-off">Ainda não disponível</span><span class="why">Desligado neste sistema por enquanto.</span></li>
         </ul>
 
@@ -348,7 +348,7 @@
               </tr>
               <tr>
                 <th scope="row">Abrir o app sem Chrome, Chromium ou Edge</th>
-                <td data-label="Linux"><span class="st st-works">Funciona</span></td>
+                <td data-label="Linux"><span class="st st-little">Deve funcionar, pouco testado</span><small>O uso do dia a dia é com o Chrome.</small></td>
                 <td data-label="macOS"><span class="st st-untested">Não testado numa máquina real</span><small>Abre no Safari (16.4 ou mais novo).</small></td>
                 <td data-label="Windows"><span class="st st-untested">Não testado numa máquina real</span></td>
               </tr>
@@ -525,7 +525,7 @@
       <div class="wrap">
         <span class="eyebrow">Privacidade e confiança</span>
         <h2 id="privacy-title">O que ele pode fazer, e no que ele mexe</h2>
-        <p class="section-intro">O hub só escuta em 127.0.0.1 e o plugin não lê credenciais. Ele só usa a rede para procurar versão nova, uma vez por dia: instalado do GitHub, ele baixa o pequeno <code>plugin.json</code> do plugin no GitHub, sem credenciais e sem nada sobre as suas sessões. <code>/ai-chat-center:cc updates off</code>, Configurações → Plugin ou <code>AI_CHAT_CENTER_NO_UPDATE_CHECK=1</code> desliga isso.</p>
+        <p class="section-intro">O hub só escuta em 127.0.0.1 e o plugin não lê credenciais. Ele só usa a rede para procurar versão nova, uma vez por dia: instalado do GitHub, ele baixa o pequeno <code>plugin.json</code> do plugin no GitHub, sem credenciais e sem nada sobre as suas sessões; instalado de uma pasta do plugin, ele roda um <code>git fetch</code> do branch que essa pasta segue, que só usa as suas credenciais do git se o remoto pedir. <code>/ai-chat-center:cc updates off</code>, Configurações → Plugin ou <code>AI_CHAT_CENTER_NO_UPDATE_CHECK=1</code> desliga isso. O botão <strong>Atualizar</strong> faz o Claude Code buscar o plugin no GitHub, como o <code>/plugin</code> faz (numa pasta do plugin: um <code>git fetch</code> e um avanço do branch, só sem alterações locais).</p>
         <ul class="trust">
           <li class="caution"><strong>Mensagens do app têm a mesma autoridade que digitar no terminal</strong> com as mesmas regras de permissão, exceto que nunca respondem a algo que o Claude perguntou no terminal. Isso depende do comportamento do modelo.</li>
           <li class="caution"><strong>O modo terminal é o teclado</strong> Nele, o app consegue aprovar permissões e rodar tudo o que a sessão roda. Ele vem ligado; só um comando digitado num terminal muda isso.</li>
