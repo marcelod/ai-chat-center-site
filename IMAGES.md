@@ -1,10 +1,11 @@
 # Imagens do site
 
-Cada imagem do site tem um **espaço reservado** (slot): um arquivo provisório já com o nome final e o tamanho exato. Para trocar, basta **sobrescrever o arquivo** com a imagem pronta, com o mesmo nome, o mesmo formato e o mesmo tamanho em pixels. Não é preciso mexer no HTML.
+O que ainda falta para o autor são só **as duas ilustrações** (`hero.webp` e `how-it-works.webp`) e os **textos pessoais** (a nota "Why I made this / Por que eu fiz isto" e a frase pessoal do topo, marcadas como rascunho nas duas páginas). As capturas de tela e os vídeos do app já são reais (veja o fim deste arquivo e [VIDEOS.md](VIDEOS.md)).
 
-- Os provisórios são gerados por `tools/make-placeholders.py` (precisa de Python 3 com Pillow). Rodar de novo só recria os arquivos que **faltam**; `--force` recria todos (e apaga as imagens reais: cuidado).
-- As duas páginas (`index.html` e `pt-BR/index.html`) usam os mesmos arquivos. As imagens não devem ter texto escrito, para servirem aos dois idiomas.
-- Os vídeos e os pôsteres deles estão em [VIDEOS.md](VIDEOS.md).
+Cada ilustração tem um **espaço reservado** (slot): um arquivo provisório já com o nome final e o tamanho exato. Para trocar, basta **sobrescrever o arquivo** com a imagem pronta, com o mesmo nome, o mesmo formato e o mesmo tamanho em pixels. Não é preciso mexer no HTML.
+
+- Os provisórios são gerados por `tools/make-placeholders.py` (precisa de Python 3 com Pillow). Rodar de novo só recria os arquivos que **faltam**; `--force` recria todos (e apaga as ilustrações reais: cuidado).
+- As duas páginas (`index.html` e `pt-BR/index.html`) usam as mesmas ilustrações. Elas não devem ter texto escrito, para servirem aos dois idiomas.
 
 ## Formatos e conversão
 
@@ -73,36 +74,41 @@ text, letters, words, captions, watermark, signature, logos of real companies, A
 
 ---
 
-## Capturas de tela do app (reais)
+## Capturas de tela do app (reais, já prontas)
 
-Estas **não** devem ser geradas por IA: são **capturas de tela de verdade** do app, para mostrar como ele é.
+As capturas **não** são feitas à mão nem por IA: são geradas pelos scripts de demonstração do repositório do plugin, em `scripts/demo/`. Eles sobem o app de verdade (versão atual) numa **caixa de areia** (bubblewrap) com dados inventados: projetos fictícios em `/home/dev/projects`, sessões e conversas inventadas, nenhuma conta, token ou caminho real. Ver o README de `scripts/demo/`.
 
-**Regra de privacidade:** tirar as capturas de um **hub de demonstração isolado, com dados inventados**, nunca das suas sessões reais. Nada de nomes de projetos reais, pastas da sua máquina, nomes de clientes ou empresas, ids de sessão, e-mails, o link do app (com o token) ou o conteúdo das suas conversas.
+Para refazer (por exemplo depois de mudar o visual do app):
 
-Como montar o ambiente de demonstração:
+```sh
+# no repositório do plugin
+node scripts/demo/sandbox.mjs --out /tmp/acc-media -- shots --lang en
+node scripts/demo/sandbox.mjs --out /tmp/acc-media -- shots --lang pt-BR
+node scripts/demo/sandbox.mjs --out /tmp/acc-media -- clips --lang en
+node scripts/demo/sandbox.mjs --out /tmp/acc-media -- clips --lang pt-BR
 
-1. **Use uma conta de usuário separada no sistema** (por exemplo um usuário `demo` no Linux), com o Claude Code e o plugin instalados nela. Só `AI_CHAT_CENTER_HOME` e `AI_CHAT_CENTER_PORT` **não bastam**: o hub pergunta ao `claude agents` por todas as sessões da conta, o painel geral lista sessões que nunca rodaram `/cc`, e o diálogo do **+** navega pela sua pasta pessoal. Numa conta separada, nada disso mostra as suas sessões, pastas ou nomes reais (o nome da conta também aparece em caminhos: escolha um nome neutro).
-2. Nessa conta, crie pastas de projeto fictícias (por exemplo `~/demo/recipes-app`, `~/demo/weather-api`, `~/demo/blog`) e sessões curtas e baratas nelas (`claude --model haiku`), com pedidos neutros ("add a dark mode toggle", "write tests for the parser").
-3. Conecte com `/cc` e use o app normalmente para criar o estado de cada captura.
-4. Antes de publicar, confira cada captura com zoom: nenhum caminho, nome ou texto da sua conta real.
-5. Ao terminar, remova as sessões de teste (`claude rm`) e os agendamentos de teste no app.
+# neste repositório: converte e copia para assets/shots/ e assets/video/
+python3 tools/import-media.py /tmp/acc-media
+```
 
-Comuns a todas as capturas:
+Confira algumas capturas com zoom antes de publicar.
 
-- **Tamanho:** 1440 × 900 px (16:10), PNG. Janela do app em 1440 × 900 com zoom 100% (ou 1152 × 720 com zoom 125%, depois redimensionar para 1440 × 900).
-- **Idioma do app:** inglês (o mesmo arquivo aparece nas duas páginas).
-- **Tema:** escolha um tema (claro ou escuro) e use o mesmo em todas, para o site ficar coerente. O escuro costuma ficar bem nos dois temas do site.
-- Sem cursor do mouse e sem notificações do sistema na frente. Confira cada captura com zoom antes de publicar.
-- **Celular:** não use capturas do app no celular: esse uso nunca foi testado e o site não o apresenta como recurso.
+- **Origem:** PNG de 2880 × 1800 (1440 × 900 a 2x), uma versão clara e uma escura, em inglês e em português.
+- **No site:** `assets/shots/<idioma>/<nome>-<tema>.webp`, 1440 × 900, WebP sem metadados (60–105 KB cada). Aparecem com no máximo ~640 px de largura (900 px a de Configurações), então 1440 já cobre telas 2x.
+- A página em inglês usa `en/`, a em português usa `pt-BR/`. Um `<picture>` mostra a versão escura quando o sistema do visitante está no tema escuro.
+- Não há capturas de celular: o uso do app pelo celular nunca foi testado e o site não o apresenta como recurso.
 
-| Arquivo | Onde aparece | O que mostrar |
-| --- | --- | --- |
-| `assets/img/screenshot-conversations.png` | Recurso "Every connected session in one window" | A lista de conversas à esquerda com 5 a 7 sessões fictícias em estados diferentes (trabalhando, parada, esperando você), agrupadas por projeto, e uma conversa aberta à direita. |
-| `assets/img/screenshot-conversation.png` | Recurso "Reply while Claude works" (abaixo do vídeo) | Uma conversa com respostas do Claude, um grupo de ações executadas (aberto), um agente citado e uma mensagem na fila com "Send now". |
-| `assets/img/screenshot-side-by-side.png` | Recurso "Two conversations side by side" | Duas conversas lado a lado com o divisor no meio; a metade ativa com a moldura. |
-| `assets/img/screenshot-background.png` | Recurso "Background sessions" (abaixo do vídeo) | O diálogo do **+** (nova sessão) preenchido: pasta fictícia, modelo, esforço, modo inicial e um modelo de início (agente). |
-| `assets/img/screenshot-overview.png` | Recurso "Session state and overview" | O painel geral com várias sessões fictícias e os estados delas. |
-| `assets/img/screenshot-schedules.png` | Recurso "Schedules" (abaixo do vídeo) | A página de agendamentos com 2 ou 3 agendamentos fictícios ("Daily summary", "Weekly dependency check") e o histórico de execuções de um deles. |
-| `assets/img/screenshot-scenes.png` | Recurso "Backgrounds and scenes" | Uma conversa com uma cena de fundo (cidade, aquário ou escritório) num estágio intermediário, com subagentes trabalhando. |
+| Arquivo (`assets/shots/<idioma>/`) | Onde aparece |
+| --- | --- |
+| `01-hero-{light,dark}.webp` | Recurso "Every connected session in one window" |
+| `02-code-and-table-{light,dark}.webp` | Recurso "Reply while Claude works" |
+| `03-question-answered-{light,dark}.webp` | Recurso "Answer Claude's questions from the app" (abaixo do vídeo) |
+| `08-side-by-side-{light,dark}.webp` | Recurso "Two conversations side by side" |
+| `04-background-working-{light,dark}.webp` | Recurso "Background sessions" (abaixo do vídeo) |
+| `04-background-waiting-{light,dark}.webp` | Recurso "Terminal mode" (a sessão esperando permissão, com "Open in terminal mode") |
+| `05-overview-{light,dark}.webp` | Recurso "Session state and overview" (abaixo do vídeo) |
+| `06-schedules-{light,dark}.webp` | Recurso "Schedules" |
+| `07-scene-{light,dark}.webp` | Recurso "Backgrounds and scenes" |
+| `09-settings-{light,dark}.webp` | Seção "How to use", abaixo dos passos |
 
-Sobre claro/escuro: as capturas não mudam com o tema do site; por isso a recomendação de usar um só tema em todas.
+Não usadas (existem na pasta de origem): `03-question` (a pergunta antes da resposta) e `04-background-done`.

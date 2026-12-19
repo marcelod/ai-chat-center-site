@@ -2,7 +2,7 @@
 """Checks the site's local links, images, fonts and anchors, and that both languages have the same sections.
 
 Run from anywhere: python3 tools/check-links.py
-- Every relative href/src/poster in the HTML pages and every url() in the CSS must point to a file in the repo.
+- Every relative href/src/srcset/poster in the HTML pages and every url() in the CSS must point to a file in the repo.
 - Absolute links to the published site (BASE) must also point to a file here.
 - #anchors must exist in the page they point to.
 - Missing video clips (.webm/.mp4) are only reported: they are slots the author fills later (VIDEOS.md).
@@ -35,6 +35,10 @@ class Collector(HTMLParser):
                 self.ids.append(value)
             if name in ("href", "src", "poster"):
                 self.refs.append((tag, name, value))
+            if name == "srcset":
+                for part in value.split(","):
+                    if part.strip():
+                        self.refs.append((tag, name, part.strip().split()[0]))
             if name == "content" and value.startswith(BASE):
                 self.refs.append((tag, name, value))
 

@@ -100,12 +100,12 @@
           </div>
         </div>
         <figure class="video demo">
-          <video controls muted loop playsinline preload="none" width="1280" height="720" poster="assets/video/demo-poster.webp" aria-label="Demo: connecting a session with /cc, the app opening, and replying to Claude from the app.">
-            <source src="assets/video/demo.webm" type="video/webm">
-            <source src="assets/video/demo.mp4" type="video/mp4">
-          </video>
-          <figcaption>A short demo, recorded with made-up sessions: connect a session with <code>/cc</code>, follow it in the app and reply.</figcaption>
-        </figure>
+            <video controls muted loop playsinline preload="none" width="1920" height="1080" poster="assets/video/en/clip-reply-poster.webp" aria-label="Clip: opening a conversation in the app, sending a message, Claude working and answering with a code block.">
+              <source src="assets/video/en/clip-reply.webm" type="video/webm">
+              <source src="assets/video/en/clip-reply.mp4" type="video/mp4">
+            </video>
+            <figcaption>Replying from the app: send a message to a session, watch Claude work and read the answer. All media on this page come from a sandboxed demo with made-up projects.</figcaption>
+          </figure>
       </div>
     </section>
 
@@ -113,33 +113,52 @@
       <div class="wrap">
         <span class="eyebrow">Features</span>
         <h2 id="features-title">What it does</h2>
-        <p class="section-intro">The main parts of the app. Where a feature depends on your system, the line under it says so; the <a href="#status">status table</a> has the details.</p>
+        <p class="section-intro">The main parts of the app. Where a feature depends on your system, the line under it says so; the <a href="#status">status table</a> has the details. The screenshots follow your light or dark theme.</p>
 
         <article class="feature">
           <div class="feature-text">
             <h3>Every connected session in one window</h3>
-            <p>Messages, replies, the actions Claude ran and the agents it talked to. Search, rename, pin, and group conversations by project.</p>
+            <p>Messages, replies, the actions Claude ran and the agents it talked to. Search, rename, pin, and group conversations by project. The list shows which session is working, idle or waiting for you.</p>
           </div>
           <figure>
-            <img class="slot" src="assets/img/screenshot-conversations.png" width="1440" height="900" loading="lazy" alt="Screenshot: the conversation list next to an open conversation with Claude.">
+            <picture>
+              <source media="(prefers-color-scheme: dark)" srcset="assets/shots/en/01-hero-dark.webp">
+              <img class="slot" src="assets/shots/en/01-hero-light.webp" width="1440" height="900" loading="lazy" alt="The app: the conversation list with working, waiting and idle sessions, and a conversation with a code block and a results table.">
+            </picture>
           </figure>
         </article>
 
         <article class="feature">
           <div class="feature-text">
             <h3>Reply while Claude works</h3>
-            <p>Messages sent while Claude works wait in a queue and are delivered when the turn ends, or right away with "Send now". Attach files and images, use quick replies, and, if you turn it on, answer Claude's multiple-choice questions from the app.</p>
+            <p>Messages sent while Claude works wait in a queue and are delivered when the turn ends, or right away with "Send now". Attach files and images and use quick replies. Code blocks, tables and inline code read as in a document.</p>
+          </div>
+          <figure>
+            <picture>
+              <source media="(prefers-color-scheme: dark)" srcset="assets/shots/en/02-code-and-table-dark.webp">
+              <img class="slot" src="assets/shots/en/02-code-and-table-light.webp" width="1440" height="900" loading="lazy" alt="A conversation with a SQL code block, a before-and-after table and a query plan.">
+            </picture>
+          </figure>
+        </article>
+
+        <article class="feature">
+          <div class="feature-text">
+            <h3>Answer Claude's questions from the app</h3>
+            <p>If you turn it on (<code>answers on</code>, off by default), a multiple-choice question from Claude shows as a card with its options; pick one and Claude goes on. A question from a turn you started in the terminal is answered in the terminal.</p>
           </div>
           <div class="feature-media">
-            <figure class="video">
-              <video controls muted loop playsinline preload="none" width="1280" height="720" poster="assets/video/reply-poster.webp" aria-label="Clip: a message sent while Claude works waits in the queue and is delivered when the turn ends.">
-                <source src="assets/video/reply.webm" type="video/webm">
-                <source src="assets/video/reply.mp4" type="video/mp4">
-              </video>
-            </figure>
-            <figure>
-              <img class="slot" src="assets/img/screenshot-conversation.png" width="1440" height="900" loading="lazy" alt="Screenshot: a conversation with Claude's replies, the actions it ran and a queued message.">
-            </figure>
+          <figure class="video">
+            <video controls muted loop playsinline preload="none" width="1920" height="1080" poster="assets/video/en/clip-question-poster.webp" aria-label="Clip: a message is sent, Claude asks a multiple-choice question, it is answered in the app and Claude goes on.">
+              <source src="assets/video/en/clip-question.webm" type="video/webm">
+              <source src="assets/video/en/clip-question.mp4" type="video/mp4">
+            </video>
+          </figure>
+          <figure>
+            <picture>
+              <source media="(prefers-color-scheme: dark)" srcset="assets/shots/en/03-question-answered-dark.webp">
+              <img class="slot" src="assets/shots/en/03-question-answered-light.webp" width="1440" height="900" loading="lazy" alt="The answered question card, with the chosen option, and Claude going on with a YAML block.">
+            </picture>
+          </figure>
           </div>
         </article>
 
@@ -150,7 +169,10 @@
             <p class="platforms">New in 0.11.7, still being tested.</p>
           </div>
           <figure>
-            <img class="slot" src="assets/img/screenshot-side-by-side.png" width="1440" height="900" loading="lazy" alt="Screenshot: two conversations open side by side with a divider between them.">
+            <picture>
+              <source media="(prefers-color-scheme: dark)" srcset="assets/shots/en/08-side-by-side-dark.webp">
+              <img class="slot" src="assets/shots/en/08-side-by-side-light.webp" width="1440" height="900" loading="lazy" alt="Two conversations open side by side.">
+            </picture>
           </figure>
         </article>
 
@@ -161,15 +183,18 @@
             <p class="platforms">On Windows, slash commands, model, effort and permission mode switching and skills as templates are not available yet.</p>
           </div>
           <div class="feature-media">
-            <figure class="video">
-              <video controls muted loop playsinline preload="none" width="1280" height="720" poster="assets/video/background-poster.webp" aria-label="Clip: starting a new background session with the + button and sending it a first task.">
-                <source src="assets/video/background.webm" type="video/webm">
-                <source src="assets/video/background.mp4" type="video/mp4">
-              </video>
-            </figure>
-            <figure>
-              <img class="slot" src="assets/img/screenshot-background.png" width="1440" height="900" loading="lazy" alt="Screenshot: the new session dialog with a folder, a model and an initial permission mode.">
-            </figure>
+          <figure class="video">
+            <video controls muted loop playsinline preload="none" width="1920" height="1080" poster="assets/video/en/clip-new-session-poster.webp" aria-label="Clip: the + button opens the new session dialog, a folder is picked, the new background session connects, gets a task, works and finishes.">
+              <source src="assets/video/en/clip-new-session.webm" type="video/webm">
+              <source src="assets/video/en/clip-new-session.mp4" type="video/mp4">
+            </video>
+          </figure>
+          <figure>
+            <picture>
+              <source media="(prefers-color-scheme: dark)" srcset="assets/shots/en/04-background-working-dark.webp">
+              <img class="slot" src="assets/shots/en/04-background-working-light.webp" width="1440" height="900" loading="lazy" alt="A background session working: grouped actions and a typing indicator.">
+            </picture>
+          </figure>
           </div>
         </article>
 
@@ -179,22 +204,33 @@
             <p>A background session's real Claude Code screen inside the app. Every key goes straight to it: approvals, Esc, Tab and every slash command work as in a terminal. Only the app's token and keys are masked.</p>
             <p class="platforms">Background sessions only, on Linux and macOS. Not available on Windows yet.</p>
           </div>
-          <figure class="video">
-            <video controls muted loop playsinline preload="none" width="1280" height="720" poster="assets/video/terminal-poster.webp" aria-label="Clip: switching a conversation from chat to terminal mode and approving a permission prompt there.">
-              <source src="assets/video/terminal.webm" type="video/webm">
-              <source src="assets/video/terminal.mp4" type="video/mp4">
-            </video>
+          <figure>
+            <picture>
+              <source media="(prefers-color-scheme: dark)" srcset="assets/shots/en/04-background-waiting-dark.webp">
+              <img class="slot" src="assets/shots/en/04-background-waiting-light.webp" width="1440" height="900" loading="lazy" alt="A background session waiting for a permission, with buttons to open it in terminal mode or in a terminal.">
+            </picture>
           </figure>
         </article>
 
         <article class="feature">
           <div class="feature-text">
             <h3>Session state and overview</h3>
-            <p>Each session shows whether it is working, idle or waiting for you. An overview panel lists them all, and the app can show browser notifications if you want them.</p>
+            <p>Each session shows whether it is working, idle or waiting for you. An overview panel lists them all, grouped by project, and the app can show browser notifications if you want them.</p>
           </div>
-          <figure>
-            <img class="slot" src="assets/img/screenshot-overview.png" width="1440" height="900" loading="lazy" alt="Screenshot: the overview panel listing sessions as working, idle or waiting.">
+          <div class="feature-media">
+          <figure class="video">
+            <video controls muted loop playsinline preload="none" width="1920" height="1080" poster="assets/video/en/clip-overview-poster.webp" aria-label="Clip: the overview while sessions change state: one starts working, another starts waiting for a permission, a background one finishes.">
+              <source src="assets/video/en/clip-overview.webm" type="video/webm">
+              <source src="assets/video/en/clip-overview.mp4" type="video/mp4">
+            </video>
           </figure>
+          <figure>
+            <picture>
+              <source media="(prefers-color-scheme: dark)" srcset="assets/shots/en/05-overview-dark.webp">
+              <img class="slot" src="assets/shots/en/05-overview-light.webp" width="1440" height="900" loading="lazy" alt="The overview: sessions grouped by project, with filters for waiting, working and stopped.">
+            </picture>
+          </figure>
+          </div>
         </article>
 
         <article class="feature">
@@ -203,17 +239,12 @@
             <p>Tasks Claude runs on this computer every day, on chosen weekdays or once a month, in a folder, with a model, an effort and either Automatic or Ask everything permissions. Each run is a background session kept as a conversation. "Configure with Claude" lets you describe the task in a chat; nothing runs until you confirm it.</p>
             <p class="platforms">The computer's scheduler wakes the app: systemd or cron on Linux, launchd on macOS, Task Scheduler on Windows (experimental). Runs need the computer on and awake.</p>
           </div>
-          <div class="feature-media">
-            <figure class="video">
-              <video controls muted loop playsinline preload="none" width="1280" height="720" poster="assets/video/schedules-poster.webp" aria-label="Clip: creating a daily schedule, confirming it, and opening the conversation of a run.">
-                <source src="assets/video/schedules.webm" type="video/webm">
-                <source src="assets/video/schedules.mp4" type="video/mp4">
-              </video>
-            </figure>
-            <figure>
-              <img class="slot" src="assets/img/screenshot-schedules.png" width="1440" height="900" loading="lazy" alt="Screenshot: the schedules page with a few schedules and the run history of one.">
-            </figure>
-          </div>
+          <figure>
+            <picture>
+              <source media="(prefers-color-scheme: dark)" srcset="assets/shots/en/06-schedules-dark.webp">
+              <img class="slot" src="assets/shots/en/06-schedules-light.webp" width="1440" height="900" loading="lazy" alt="The schedules page with four schedules: weekdays, weekly, a paused daily one and a monthly one.">
+            </picture>
+          </figure>
         </article>
 
         <article class="feature">
@@ -222,7 +253,10 @@
             <p>Pick a theme and give each conversation a background: a color, a gradient, an image, or a scene that changes as the context fills up: weather that turns stormy, a city that ends in an alien invasion, a desk that gets messy, an aquarium, an office or a mine. Scenes also show working subagents and react to compaction, a waiting question or a cold cache.</p>
           </div>
           <figure>
-            <img class="slot" src="assets/img/screenshot-scenes.png" width="1440" height="900" loading="lazy" alt="Screenshot: a conversation with an animated scene in the background.">
+            <picture>
+              <source media="(prefers-color-scheme: dark)" srcset="assets/shots/en/07-scene-dark.webp">
+              <img class="slot" src="assets/shots/en/07-scene-light.webp" width="1440" height="900" loading="lazy" alt="A conversation with the aquarium scene as its background.">
+            </picture>
           </figure>
         </article>
 
@@ -263,6 +297,15 @@
             <p>Settings → Plugin shows the <code>/cc</code> options (answering questions from the app, terminal mode, the 5-hour usage…) with the command to type for each. Schedules are behind the alarm clock button.</p>
           </li>
         </ol>
+        <div class="use-shot">
+          <figure>
+            <picture>
+              <source media="(prefers-color-scheme: dark)" srcset="assets/shots/en/09-settings-dark.webp">
+              <img class="slot" src="assets/shots/en/09-settings-light.webp" width="1440" height="900" loading="lazy" alt="The Settings page: appearance, language, scenes, conversations, notifications, sessions and plugin.">
+            </picture>
+            <figcaption>Settings, with the Plugin section listing the <code>/cc</code> options.</figcaption>
+          </figure>
+        </div>
       </div>
     </section>
 
@@ -309,7 +352,7 @@
           </li>
           <li>
             <h3>Windows</h3>
-            <span class="st st-off">Partly available</span>
+            <span class="st st-part">Partly available</span>
             <p>Chat, background sessions and schedules (experimental) are built; several features are not available yet. Apart from the automated tests, there has been one first install test on a real PC.</p>
           </li>
         </ul>
@@ -320,6 +363,7 @@
           <li><span class="st st-little">Should work, little tested</span><span class="why">Tried only a little on this system, or new and not yet confirmed in daily use.</span></li>
           <li><span class="st st-untested">Not tested on a real machine</span><span class="why">Built for this system, and the automated test suite runs on it, but nobody has tried this feature there on a real computer yet.</span></li>
           <li><span class="st st-off">Not available yet</span><span class="why">Turned off on this system for now.</span></li>
+          <li><span class="st st-part">Partly available</span><span class="why">Used only for a whole system: some of its features are not available yet (see the table).</span></li>
         </ul>
 
         <div class="table-wrap">

@@ -100,12 +100,12 @@
           </div>
         </div>
         <figure class="video demo">
-          <video controls muted loop playsinline preload="none" width="1280" height="720" poster="../assets/video/demo-poster.webp" aria-label="Demonstração: conectar uma sessão com /cc, o app abrindo e a resposta ao Claude pelo app.">
-            <source src="../assets/video/demo.webm" type="video/webm">
-            <source src="../assets/video/demo.mp4" type="video/mp4">
-          </video>
-          <figcaption>Uma demonstração curta, gravada com sessões inventadas: conectar uma sessão com <code>/cc</code>, acompanhar pelo app e responder.</figcaption>
-        </figure>
+            <video controls muted loop playsinline preload="none" width="1920" height="1080" poster="../assets/video/pt-BR/clip-reply-poster.webp" aria-label="Vídeo: abrir uma conversa no app, mandar uma mensagem, o Claude trabalhando e respondendo com um bloco de código.">
+              <source src="../assets/video/pt-BR/clip-reply.webm" type="video/webm">
+              <source src="../assets/video/pt-BR/clip-reply.mp4" type="video/mp4">
+            </video>
+            <figcaption>Respondendo pelo app: mande uma mensagem para uma sessão, veja o Claude trabalhar e leia a resposta. Todas as imagens e vídeos desta página vêm de uma demonstração isolada, com projetos inventados.</figcaption>
+          </figure>
       </div>
     </section>
 
@@ -113,33 +113,52 @@
       <div class="wrap">
         <span class="eyebrow">Recursos</span>
         <h2 id="features-title">O que ele faz</h2>
-        <p class="section-intro">As partes principais do app. Quando um recurso depende do sistema, a linha embaixo dele diz; a <a href="#status">tabela de situação</a> tem os detalhes.</p>
+        <p class="section-intro">As partes principais do app. Quando um recurso depende do sistema, a linha embaixo dele diz; a <a href="#status">tabela de situação</a> tem os detalhes. As capturas seguem o seu tema claro ou escuro.</p>
 
         <article class="feature">
           <div class="feature-text">
             <h3>Todas as sessões conectadas numa janela</h3>
-            <p>Mensagens, respostas, as ações que o Claude executou e os agentes com quem ele conversou. Busque, renomeie, fixe e agrupe as conversas por projeto.</p>
+            <p>Mensagens, respostas, as ações que o Claude executou e os agentes com quem ele conversou. Busque, renomeie, fixe e agrupe as conversas por projeto. A lista mostra qual sessão está trabalhando, parada ou esperando você.</p>
           </div>
           <figure>
-            <img class="slot" src="../assets/img/screenshot-conversations.png" width="1440" height="900" loading="lazy" alt="Captura de tela: a lista de conversas ao lado de uma conversa aberta com o Claude.">
+            <picture>
+              <source media="(prefers-color-scheme: dark)" srcset="../assets/shots/pt-BR/01-hero-dark.webp">
+              <img class="slot" src="../assets/shots/pt-BR/01-hero-light.webp" width="1440" height="900" loading="lazy" alt="O app: a lista de conversas com sessões trabalhando, esperando e paradas, e uma conversa com um bloco de código e uma tabela de resultados.">
+            </picture>
           </figure>
         </article>
 
         <article class="feature">
           <div class="feature-text">
             <h3>Responda enquanto o Claude trabalha</h3>
-            <p>Mensagens mandadas enquanto o Claude trabalha esperam numa fila e são entregues no fim do turno, ou na hora com "Enviar agora". Anexe arquivos e imagens, use respostas rápidas e, se você ligar, responda às perguntas de múltipla escolha do Claude pelo app.</p>
+            <p>Mensagens mandadas enquanto o Claude trabalha esperam numa fila e são entregues no fim do turno, ou na hora com "Enviar agora". Anexe arquivos e imagens e use respostas rápidas. Blocos de código, tabelas e código no texto aparecem como num documento.</p>
+          </div>
+          <figure>
+            <picture>
+              <source media="(prefers-color-scheme: dark)" srcset="../assets/shots/pt-BR/02-code-and-table-dark.webp">
+              <img class="slot" src="../assets/shots/pt-BR/02-code-and-table-light.webp" width="1440" height="900" loading="lazy" alt="Uma conversa com um bloco de código SQL, uma tabela de antes e depois e um plano de consulta.">
+            </picture>
+          </figure>
+        </article>
+
+        <article class="feature">
+          <div class="feature-text">
+            <h3>Responda às perguntas do Claude pelo app</h3>
+            <p>Se você ligar (<code>answers on</code>, desligado por padrão), uma pergunta de múltipla escolha do Claude aparece como um cartão com as opções; escolha uma e o Claude segue. Uma pergunta de um turno que você começou no terminal é respondida no terminal.</p>
           </div>
           <div class="feature-media">
-            <figure class="video">
-              <video controls muted loop playsinline preload="none" width="1280" height="720" poster="../assets/video/reply-poster.webp" aria-label="Vídeo: uma mensagem mandada enquanto o Claude trabalha espera na fila e é entregue no fim do turno.">
-                <source src="../assets/video/reply.webm" type="video/webm">
-                <source src="../assets/video/reply.mp4" type="video/mp4">
-              </video>
-            </figure>
-            <figure>
-              <img class="slot" src="../assets/img/screenshot-conversation.png" width="1440" height="900" loading="lazy" alt="Captura de tela: uma conversa com as respostas do Claude, as ações que ele executou e uma mensagem na fila.">
-            </figure>
+          <figure class="video">
+            <video controls muted loop playsinline preload="none" width="1920" height="1080" poster="../assets/video/pt-BR/clip-question-poster.webp" aria-label="Vídeo: uma mensagem é enviada, o Claude faz uma pergunta de múltipla escolha, ela é respondida no app e o Claude segue.">
+              <source src="../assets/video/pt-BR/clip-question.webm" type="video/webm">
+              <source src="../assets/video/pt-BR/clip-question.mp4" type="video/mp4">
+            </video>
+          </figure>
+          <figure>
+            <picture>
+              <source media="(prefers-color-scheme: dark)" srcset="../assets/shots/pt-BR/03-question-answered-dark.webp">
+              <img class="slot" src="../assets/shots/pt-BR/03-question-answered-light.webp" width="1440" height="900" loading="lazy" alt="O cartão da pergunta respondida, com a opção escolhida, e o Claude seguindo com um bloco YAML.">
+            </picture>
+          </figure>
           </div>
         </article>
 
@@ -150,7 +169,10 @@
             <p class="platforms">Novo na 0.11.7, ainda em teste.</p>
           </div>
           <figure>
-            <img class="slot" src="../assets/img/screenshot-side-by-side.png" width="1440" height="900" loading="lazy" alt="Captura de tela: duas conversas abertas lado a lado, com um divisor entre elas.">
+            <picture>
+              <source media="(prefers-color-scheme: dark)" srcset="../assets/shots/pt-BR/08-side-by-side-dark.webp">
+              <img class="slot" src="../assets/shots/pt-BR/08-side-by-side-light.webp" width="1440" height="900" loading="lazy" alt="Duas conversas abertas lado a lado.">
+            </picture>
           </figure>
         </article>
 
@@ -161,15 +183,18 @@
             <p class="platforms">No Windows, comandos <code>/</code>, troca de modelo, esforço e modo de permissão e skills como modelo de início ainda não estão disponíveis.</p>
           </div>
           <div class="feature-media">
-            <figure class="video">
-              <video controls muted loop playsinline preload="none" width="1280" height="720" poster="../assets/video/background-poster.webp" aria-label="Vídeo: iniciar uma sessão em segundo plano pelo botão + e mandar a primeira tarefa.">
-                <source src="../assets/video/background.webm" type="video/webm">
-                <source src="../assets/video/background.mp4" type="video/mp4">
-              </video>
-            </figure>
-            <figure>
-              <img class="slot" src="../assets/img/screenshot-background.png" width="1440" height="900" loading="lazy" alt="Captura de tela: o diálogo de nova sessão com a pasta, o modelo e o modo de permissão inicial.">
-            </figure>
+          <figure class="video">
+            <video controls muted loop playsinline preload="none" width="1920" height="1080" poster="../assets/video/pt-BR/clip-new-session-poster.webp" aria-label="Vídeo: o botão + abre o diálogo de nova sessão, uma pasta é escolhida, a sessão em segundo plano conecta, recebe uma tarefa, trabalha e termina.">
+              <source src="../assets/video/pt-BR/clip-new-session.webm" type="video/webm">
+              <source src="../assets/video/pt-BR/clip-new-session.mp4" type="video/mp4">
+            </video>
+          </figure>
+          <figure>
+            <picture>
+              <source media="(prefers-color-scheme: dark)" srcset="../assets/shots/pt-BR/04-background-working-dark.webp">
+              <img class="slot" src="../assets/shots/pt-BR/04-background-working-light.webp" width="1440" height="900" loading="lazy" alt="Uma sessão em segundo plano trabalhando: ações agrupadas e o indicador de digitação.">
+            </picture>
+          </figure>
           </div>
         </article>
 
@@ -179,22 +204,33 @@
             <p>A tela de verdade do Claude Code de uma sessão em segundo plano dentro do app. Cada tecla vai direto para ela: aprovações, Esc, Tab e todos os comandos <code>/</code> funcionam como num terminal. Só o token e as chaves do app aparecem mascarados.</p>
             <p class="platforms">Só sessões em segundo plano, no Linux e no macOS. Ainda não disponível no Windows.</p>
           </div>
-          <figure class="video">
-            <video controls muted loop playsinline preload="none" width="1280" height="720" poster="../assets/video/terminal-poster.webp" aria-label="Vídeo: trocar uma conversa do chat para o modo terminal e aprovar uma permissão nele.">
-              <source src="../assets/video/terminal.webm" type="video/webm">
-              <source src="../assets/video/terminal.mp4" type="video/mp4">
-            </video>
+          <figure>
+            <picture>
+              <source media="(prefers-color-scheme: dark)" srcset="../assets/shots/pt-BR/04-background-waiting-dark.webp">
+              <img class="slot" src="../assets/shots/pt-BR/04-background-waiting-light.webp" width="1440" height="900" loading="lazy" alt="Uma sessão em segundo plano esperando uma permissão, com botões para abrir no modo terminal ou num terminal.">
+            </picture>
           </figure>
         </article>
 
         <article class="feature">
           <div class="feature-text">
             <h3>Estado das sessões e painel geral</h3>
-            <p>Cada sessão mostra se está trabalhando, parada ou esperando você. Um painel geral lista todas, e o app pode mostrar notificações do navegador, se você quiser.</p>
+            <p>Cada sessão mostra se está trabalhando, parada ou esperando você. Um painel geral lista todas, agrupadas por projeto, e o app pode mostrar notificações do navegador, se você quiser.</p>
           </div>
-          <figure>
-            <img class="slot" src="../assets/img/screenshot-overview.png" width="1440" height="900" loading="lazy" alt="Captura de tela: o painel geral listando sessões trabalhando, paradas ou esperando.">
+          <div class="feature-media">
+          <figure class="video">
+            <video controls muted loop playsinline preload="none" width="1920" height="1080" poster="../assets/video/pt-BR/clip-overview-poster.webp" aria-label="Vídeo: o painel geral enquanto as sessões mudam de estado: uma começa a trabalhar, outra passa a esperar uma permissão, uma em segundo plano termina.">
+              <source src="../assets/video/pt-BR/clip-overview.webm" type="video/webm">
+              <source src="../assets/video/pt-BR/clip-overview.mp4" type="video/mp4">
+            </video>
           </figure>
+          <figure>
+            <picture>
+              <source media="(prefers-color-scheme: dark)" srcset="../assets/shots/pt-BR/05-overview-dark.webp">
+              <img class="slot" src="../assets/shots/pt-BR/05-overview-light.webp" width="1440" height="900" loading="lazy" alt="O painel geral: sessões agrupadas por projeto, com filtros para esperando, trabalhando e paradas.">
+            </picture>
+          </figure>
+          </div>
         </article>
 
         <article class="feature">
@@ -203,17 +239,12 @@
             <p>Tarefas que o Claude roda neste computador todo dia, em dias da semana escolhidos ou uma vez por mês, numa pasta, com um modelo, um esforço e permissões Automático ou Pergunta tudo. Cada execução é uma sessão em segundo plano guardada como conversa. "Configurar com o Claude" deixa você descrever a tarefa num chat; nada roda antes da sua confirmação.</p>
             <p class="platforms">O agendador do computador acorda o app: systemd ou cron no Linux, launchd no macOS, Agendador de Tarefas no Windows (experimental). As execuções precisam do computador ligado e acordado.</p>
           </div>
-          <div class="feature-media">
-            <figure class="video">
-              <video controls muted loop playsinline preload="none" width="1280" height="720" poster="../assets/video/schedules-poster.webp" aria-label="Vídeo: criar um agendamento diário, confirmar e abrir a conversa de uma execução.">
-                <source src="../assets/video/schedules.webm" type="video/webm">
-                <source src="../assets/video/schedules.mp4" type="video/mp4">
-              </video>
-            </figure>
-            <figure>
-              <img class="slot" src="../assets/img/screenshot-schedules.png" width="1440" height="900" loading="lazy" alt="Captura de tela: a página de agendamentos com alguns agendamentos e o histórico de execuções de um deles.">
-            </figure>
-          </div>
+          <figure>
+            <picture>
+              <source media="(prefers-color-scheme: dark)" srcset="../assets/shots/pt-BR/06-schedules-dark.webp">
+              <img class="slot" src="../assets/shots/pt-BR/06-schedules-light.webp" width="1440" height="900" loading="lazy" alt="A página de agendamentos com quatro agendamentos: dias úteis, semanal, um diário pausado e um mensal.">
+            </picture>
+          </figure>
         </article>
 
         <article class="feature">
@@ -222,7 +253,10 @@
             <p>Escolha um tema e dê um fundo a cada conversa: cor, degradê, imagem ou uma cena que muda conforme o contexto enche: um clima que vira tempestade, uma cidade que termina numa invasão alienígena, uma mesa que vira bagunça, um aquário, um escritório ou uma mina. As cenas também mostram os subagentes trabalhando e reagem à compactação, a uma pergunta esperando ou ao cache frio.</p>
           </div>
           <figure>
-            <img class="slot" src="../assets/img/screenshot-scenes.png" width="1440" height="900" loading="lazy" alt="Captura de tela: uma conversa com uma cena animada de fundo.">
+            <picture>
+              <source media="(prefers-color-scheme: dark)" srcset="../assets/shots/pt-BR/07-scene-dark.webp">
+              <img class="slot" src="../assets/shots/pt-BR/07-scene-light.webp" width="1440" height="900" loading="lazy" alt="Uma conversa com a cena do aquário de fundo.">
+            </picture>
           </figure>
         </article>
 
@@ -263,6 +297,15 @@
             <p>Configurações → Plugin mostra as opções do <code>/cc</code> (responder perguntas pelo app, modo terminal, uso de 5 horas…) com o comando a digitar para cada uma. Os agendamentos ficam no botão do despertador.</p>
           </li>
         </ol>
+        <div class="use-shot">
+          <figure>
+            <picture>
+              <source media="(prefers-color-scheme: dark)" srcset="../assets/shots/pt-BR/09-settings-dark.webp">
+              <img class="slot" src="../assets/shots/pt-BR/09-settings-light.webp" width="1440" height="900" loading="lazy" alt="A página de Configurações: aparência, idioma, cenas, conversas, notificações, sessões e plugin.">
+            </picture>
+            <figcaption>As Configurações, com a seção Plugin listando as opções do <code>/cc</code>.</figcaption>
+          </figure>
+        </div>
       </div>
     </section>
 
@@ -309,7 +352,7 @@
           </li>
           <li>
             <h3>Windows</h3>
-            <span class="st st-off">Disponível em parte</span>
+            <span class="st st-part">Disponível em parte</span>
             <p>Chat, sessões em segundo plano e agendamentos (experimental) estão feitos; vários recursos ainda não estão disponíveis. Além dos testes automáticos, houve um primeiro teste de instalação num PC de verdade.</p>
           </li>
         </ul>
@@ -320,6 +363,7 @@
           <li><span class="st st-little">Deve funcionar, pouco testado</span><span class="why">Experimentado só um pouco neste sistema, ou novo e ainda não confirmado no uso do dia a dia.</span></li>
           <li><span class="st st-untested">Não testado numa máquina real</span><span class="why">Feito para este sistema, e os testes automáticos rodam nele, mas ninguém experimentou este recurso lá num computador de verdade ainda.</span></li>
           <li><span class="st st-off">Ainda não disponível</span><span class="why">Desligado neste sistema por enquanto.</span></li>
+          <li><span class="st st-part">Disponível em parte</span><span class="why">Usado só para um sistema inteiro: alguns recursos dele ainda não estão disponíveis (veja a tabela).</span></li>
         </ul>
 
         <div class="table-wrap">

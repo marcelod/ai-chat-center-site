@@ -597,6 +597,14 @@ main > section {
 .st-off::before {
   content: '–';
 }
+.st-part {
+  background: var(--c-off-bg);
+  color: var(--c-off-text);
+  box-shadow: inset 0 0 0 1px var(--c-busy-text);
+}
+.st-part::before {
+  content: '±';
+}
 
 .table-wrap {
   background: var(--c-surface);
@@ -690,6 +698,11 @@ main > section {
   }
   .status td small {
     grid-column: 2;
+  }
+  .status caption {
+    display: block;
+    width: 100%;
+    border-top: 1px solid var(--c-border);
   }
 }
 
@@ -918,4 +931,9 @@ main > section {
 .more > *,
 .trust > * {
   min-width: 0;
+}
+
+.use-shot {
+  max-width: 900px;
+  margin: 0 auto;
 }
