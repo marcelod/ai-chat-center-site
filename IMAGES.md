@@ -1,10 +1,10 @@
 # Imagens do site
 
-O que ainda falta para o autor são só **as duas ilustrações** (`hero.webp` e `how-it-works.webp`) e os **textos pessoais** (a nota "Why I made this / Por que eu fiz isto" e a frase pessoal do topo, marcadas como rascunho nas duas páginas). As capturas de tela e os vídeos do app já são reais (veja o fim deste arquivo e [VIDEOS.md](VIDEOS.md)).
+O que ainda falta para o autor é só **a ilustração `how-it-works.webp`** e os **textos pessoais** (a nota "Why I made this / Por que eu fiz isto" e a frase pessoal do topo, marcadas como rascunho nas duas páginas). A ilustração principal (`hero.webp`) já é a do autor, e as capturas de tela e os vídeos do app já são reais (veja o fim deste arquivo e [VIDEOS.md](VIDEOS.md)).
 
-Cada ilustração tem um **espaço reservado** (slot): um arquivo provisório já com o nome final e o tamanho exato. Para trocar, basta **sobrescrever o arquivo** com a imagem pronta, com o mesmo nome, o mesmo formato e o mesmo tamanho em pixels. Não é preciso mexer no HTML.
+A ilustração que falta tem um **espaço reservado** (slot): um arquivo provisório já com o nome final e o tamanho exato. Para trocar, basta **sobrescrever o arquivo** com a imagem pronta, com o mesmo nome, o mesmo formato e o mesmo tamanho em pixels. Não é preciso mexer no HTML.
 
-- Os provisórios são gerados por `tools/make-placeholders.py` (precisa de Python 3 com Pillow). Rodar de novo só recria os arquivos que **faltam**; `--force` recria todos (e apaga as ilustrações reais: cuidado).
+- O provisório é gerado por `tools/make-placeholders.py` (precisa de Python 3 com Pillow). Rodar de novo só recria os arquivos que **faltam**; `--force` recria todos, **inclusive por cima do `hero.webp` real**: não use `--force`.
 - As duas páginas (`index.html` e `pt-BR/index.html`) usam as mesmas ilustrações. Elas não devem ter texto escrito, para servirem aos dois idiomas.
 
 ## Formatos e conversão
@@ -40,17 +40,12 @@ text, letters, words, captions, watermark, signature, logos of real companies, A
 
 ---
 
-## 1. `assets/img/hero.webp`: ilustração principal
+## 1. `assets/img/hero.webp`: ilustração principal (pronta)
 
-- **Onde:** no topo das duas páginas, à direita do título (abaixo dele no celular).
-- **Tamanho:** 1600 × 1000 px (16:10). Aparece com até ~560 px de largura; no celular, ~330 px.
-- **Claro/escuro:** fundo transparente ou tom médio-escuro arredondado (ver acima).
-- **Prompt:**
-  ```
-  Flat vector illustration, calm and tidy, for an open-source developer tool. A single desktop app window in the center, styled like a modern chat app: a left column with a list of conversations (rounded rows with small round avatars and colored status dots: amber for working, grey for idle, orange for waiting), and a right panel with a conversation made of rounded chat bubbles, one light-blue bubble from the user and several bubbles from an AI assistant with small collapsed "action" cards. Behind the window, two or three small terminal windows softly fade into the background, connected to the chat window by thin glowing lines, suggesting many sessions gathered in one place. Color palette: cyan #00E6FD to blue #3A6BFE to violet #7A18FE gradients as accents, deep navy #0A0E2E, soft blue-grey surfaces #E4EDF9 and #171A21. Rounded corners, soft shadows, generous spacing, no readable text (use abstract lines instead of words). Transparent or dark slate background. Wide 16:10 composition.
-  ```
+- Feita pelo autor (fundo transparente com brilho próprio), convertida para WebP 1600 × 1000 com transparência e sem metadados. Fica no topo das duas páginas, sem cartão nem fundo atrás.
+- Para trocar no futuro: sobrescreva o arquivo com outra imagem de 1600 × 1000 (16:10), de preferência transparente.
 
-## 2. `assets/img/how-it-works.webp`: como funciona
+## 2. `assets/img/how-it-works.webp`: como funciona (falta)
 
 - **Onde:** seção "How it works / Como funciona", abaixo dos três passos, na largura toda.
 - **Tamanho:** 1600 × 700 px (16:7). Aparece com até ~1120 px de largura.

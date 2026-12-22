@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>AI Chat Center: follow and reply to your Claude Code sessions from one chat window</title>
-  <meta name="description" content="A Claude Code plugin with a small local web app, in the style of WhatsApp. Open source, runs on your computer. What works, what doesn't and what is still being tested, per system.">
+  <meta name="description" content="A Claude Code plugin with a small local web app that works like a chat app. Open source, runs on your computer. What works, what doesn't and what is still being tested, per system.">
   <link rel="canonical" href="https://marcelod.github.io/ai-chat-center-site/">
   <link rel="alternate" hreflang="en" href="https://marcelod.github.io/ai-chat-center-site/">
   <link rel="alternate" hreflang="pt-BR" href="https://marcelod.github.io/ai-chat-center-site/pt-BR/">
@@ -30,6 +30,7 @@
   <meta name="twitter:title" content="AI Chat Center">
   <meta name="twitter:description" content="Follow and reply to your Claude Code sessions from one chat window. Open source, runs on your computer.">
   <meta name="twitter:image" content="https://marcelod.github.io/ai-chat-center-site/assets/img/og-image.png">
+  <script>try{var t=localStorage.getItem('acc-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
   <link rel="preload" href="assets/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/css/site.css">
   <script src="assets/js/site.js" defer></script>
@@ -53,6 +54,7 @@
           <li><a href="#privacy">Privacy</a></li>
         </ul>
       </nav>
+      <button type="button" class="theme-toggle" hidden aria-pressed="false" aria-label="Dark theme" title="Turn the dark theme on or off. Until you choose, the page follows your system."><svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M20.7 14.6A8.5 8.5 0 0 1 9.4 3.3a.75.75 0 0 0-.98-.94A10 10 0 1 0 21.64 15.6a.75.75 0 0 0-.94-.98Z"/></svg><svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 1.8v2.4M12 19.8v2.4M1.8 12h2.4M19.8 12h2.4M4.8 4.8l1.7 1.7M17.5 17.5l1.7 1.7M4.8 19.2l1.7-1.7M17.5 6.5l1.7-1.7"/></g></svg></button>
       <a class="lang-switch" href="pt-BR/" hreflang="pt-BR" lang="pt-BR">Português</a>
     </div>
   </header>
@@ -64,7 +66,7 @@
           <img class="hero-logo" src="assets/brand/logo.svg" width="72" height="72" alt="">
           <h1 id="hero-title"><span class="grad">AI Chat Center</span></h1>
           <p class="tagline">Follow and reply to your Claude Code sessions from one chat window.</p>
-          <p class="lede">A Claude Code plugin with a small local web app, in the style of WhatsApp. Keep an eye on long tasks, answer when Claude is done, and start or resume sessions without opening a terminal. Everything runs on your computer.</p>
+          <p class="lede">A Claude Code plugin with a small local web app that works like a chat app. Keep an eye on long tasks, answer when Claude is done, and start or resume sessions without opening a terminal. Everything runs on your computer.</p>
           <p class="lede">It is a personal open-source tool: built first for my own use of Claude Code, and shared as it is. This page says plainly what works, what doesn't and what is still being tested.</p>
           <div class="actions">
             <a class="button primary" href="#install">Install</a>
@@ -78,8 +80,8 @@
             <li>English and Brazilian Portuguese</li>
           </ul>
         </div>
-        <figure>
-          <img class="slot" src="assets/img/hero.webp" width="1600" height="1000" alt="Illustration: several chat conversations with an AI assistant gathered in one calm app window.">
+        <figure class="hero-art">
+          <img src="assets/img/hero.webp" width="1600" height="1000" alt="Illustration: an app window with a list of chat conversations and a conversation with an AI assistant, connected by glowing lines to three small terminal windows.">
         </figure>
       </div>
     </section>
@@ -122,7 +124,7 @@
           </div>
           <figure>
             <picture>
-              <source media="(prefers-color-scheme: dark)" srcset="assets/shots/en/01-hero-dark.webp">
+              <source data-theme-dark media="(prefers-color-scheme: dark)" srcset="assets/shots/en/01-hero-dark.webp">
               <img class="slot" src="assets/shots/en/01-hero-light.webp" width="1440" height="900" loading="lazy" alt="The app: the conversation list with working, waiting and idle sessions, and a conversation with a code block and a results table.">
             </picture>
           </figure>
@@ -135,7 +137,7 @@
           </div>
           <figure>
             <picture>
-              <source media="(prefers-color-scheme: dark)" srcset="assets/shots/en/02-code-and-table-dark.webp">
+              <source data-theme-dark media="(prefers-color-scheme: dark)" srcset="assets/shots/en/02-code-and-table-dark.webp">
               <img class="slot" src="assets/shots/en/02-code-and-table-light.webp" width="1440" height="900" loading="lazy" alt="A conversation with a SQL code block, a before-and-after table and a query plan.">
             </picture>
           </figure>
@@ -155,7 +157,7 @@
           </figure>
           <figure>
             <picture>
-              <source media="(prefers-color-scheme: dark)" srcset="assets/shots/en/03-question-answered-dark.webp">
+              <source data-theme-dark media="(prefers-color-scheme: dark)" srcset="assets/shots/en/03-question-answered-dark.webp">
               <img class="slot" src="assets/shots/en/03-question-answered-light.webp" width="1440" height="900" loading="lazy" alt="The answered question card, with the chosen option, and Claude going on with a YAML block.">
             </picture>
           </figure>
@@ -170,7 +172,7 @@
           </div>
           <figure>
             <picture>
-              <source media="(prefers-color-scheme: dark)" srcset="assets/shots/en/08-side-by-side-dark.webp">
+              <source data-theme-dark media="(prefers-color-scheme: dark)" srcset="assets/shots/en/08-side-by-side-dark.webp">
               <img class="slot" src="assets/shots/en/08-side-by-side-light.webp" width="1440" height="900" loading="lazy" alt="Two conversations open side by side.">
             </picture>
           </figure>
@@ -191,7 +193,7 @@
           </figure>
           <figure>
             <picture>
-              <source media="(prefers-color-scheme: dark)" srcset="assets/shots/en/04-background-working-dark.webp">
+              <source data-theme-dark media="(prefers-color-scheme: dark)" srcset="assets/shots/en/04-background-working-dark.webp">
               <img class="slot" src="assets/shots/en/04-background-working-light.webp" width="1440" height="900" loading="lazy" alt="A background session working: grouped actions and a typing indicator.">
             </picture>
           </figure>
@@ -206,7 +208,7 @@
           </div>
           <figure>
             <picture>
-              <source media="(prefers-color-scheme: dark)" srcset="assets/shots/en/04-background-waiting-dark.webp">
+              <source data-theme-dark media="(prefers-color-scheme: dark)" srcset="assets/shots/en/04-background-waiting-dark.webp">
               <img class="slot" src="assets/shots/en/04-background-waiting-light.webp" width="1440" height="900" loading="lazy" alt="A background session waiting for a permission, with buttons to open it in terminal mode or in a terminal.">
             </picture>
           </figure>
@@ -226,7 +228,7 @@
           </figure>
           <figure>
             <picture>
-              <source media="(prefers-color-scheme: dark)" srcset="assets/shots/en/05-overview-dark.webp">
+              <source data-theme-dark media="(prefers-color-scheme: dark)" srcset="assets/shots/en/05-overview-dark.webp">
               <img class="slot" src="assets/shots/en/05-overview-light.webp" width="1440" height="900" loading="lazy" alt="The overview: sessions grouped by project, with filters for waiting, working and stopped.">
             </picture>
           </figure>
@@ -241,7 +243,7 @@
           </div>
           <figure>
             <picture>
-              <source media="(prefers-color-scheme: dark)" srcset="assets/shots/en/06-schedules-dark.webp">
+              <source data-theme-dark media="(prefers-color-scheme: dark)" srcset="assets/shots/en/06-schedules-dark.webp">
               <img class="slot" src="assets/shots/en/06-schedules-light.webp" width="1440" height="900" loading="lazy" alt="The schedules page with four schedules: weekdays, weekly, a paused daily one and a monthly one.">
             </picture>
           </figure>
@@ -254,7 +256,7 @@
           </div>
           <figure>
             <picture>
-              <source media="(prefers-color-scheme: dark)" srcset="assets/shots/en/07-scene-dark.webp">
+              <source data-theme-dark media="(prefers-color-scheme: dark)" srcset="assets/shots/en/07-scene-dark.webp">
               <img class="slot" src="assets/shots/en/07-scene-light.webp" width="1440" height="900" loading="lazy" alt="A conversation with the aquarium scene as its background.">
             </picture>
           </figure>
@@ -300,7 +302,7 @@
         <div class="use-shot">
           <figure>
             <picture>
-              <source media="(prefers-color-scheme: dark)" srcset="assets/shots/en/09-settings-dark.webp">
+              <source data-theme-dark media="(prefers-color-scheme: dark)" srcset="assets/shots/en/09-settings-dark.webp">
               <img class="slot" src="assets/shots/en/09-settings-light.webp" width="1440" height="900" loading="lazy" alt="The Settings page: appearance, language, scenes, conversations, notifications, sessions and plugin.">
             </picture>
             <figcaption>Settings, with the Plugin section listing the <code>/cc</code> options.</figcaption>
