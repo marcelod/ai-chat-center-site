@@ -1,10 +1,10 @@
 # Imagens do site
 
-O que ainda falta para o autor é só **a ilustração `how-it-works.webp`** e os **textos pessoais** (a nota "Why I made this / Por que eu fiz isto" e a frase pessoal do topo, marcadas como rascunho nas duas páginas). A ilustração principal (`hero.webp`) já é a do autor, e as capturas de tela e os vídeos do app já são reais (veja o fim deste arquivo e [VIDEOS.md](VIDEOS.md)).
+As duas ilustrações (`hero.webp` e `how-it-works.webp`) já são as do autor. O que ainda falta para o autor são os **textos pessoais** (a nota "Why I made this / Por que eu fiz isto" e a frase pessoal do topo, marcadas como rascunho nas duas páginas). As capturas de tela e os vídeos do app também já são reais (veja o fim deste arquivo e [VIDEOS.md](VIDEOS.md)).
 
-A ilustração que falta tem um **espaço reservado** (slot): um arquivo provisório já com o nome final e o tamanho exato. Para trocar, basta **sobrescrever o arquivo** com a imagem pronta, com o mesmo nome, o mesmo formato e o mesmo tamanho em pixels. Não é preciso mexer no HTML.
+Para trocar uma ilustração, basta **sobrescrever o arquivo** com a imagem nova, com o mesmo nome, o mesmo formato e o mesmo tamanho em pixels. Não é preciso mexer no HTML.
 
-- O provisório é gerado por `tools/make-placeholders.py` (precisa de Python 3 com Pillow). Rodar de novo só recria os arquivos que **faltam**; `--force` recria todos, **inclusive por cima do `hero.webp` real**: não use `--force`.
+- O provisório é gerado por `tools/make-placeholders.py` (precisa de Python 3 com Pillow). Rodar de novo só recria os arquivos que **faltam**; `--force` recria todos, **inclusive por cima das ilustrações reais**: não use `--force`.
 - As duas páginas (`index.html` e `pt-BR/index.html`) usam as mesmas ilustrações. Elas não devem ter texto escrito, para servirem aos dois idiomas.
 
 ## Formatos e conversão
@@ -45,7 +45,7 @@ text, letters, words, captions, watermark, signature, logos of real companies, A
 - Feita pelo autor (fundo transparente com brilho próprio), convertida para WebP 1600 × 1000 com transparência e sem metadados. Fica no topo das duas páginas, sem cartão nem fundo atrás.
 - Para trocar no futuro: sobrescreva o arquivo com outra imagem de 1600 × 1000 (16:10), de preferência transparente.
 
-## 2. `assets/img/how-it-works.webp`: como funciona (falta)
+## 2. `assets/img/how-it-works.webp`: como funciona (pronta)
 
 - **Onde:** seção "How it works / Como funciona", abaixo dos três passos, na largura toda.
 - **Tamanho:** 1600 × 700 px (16:7). Aparece com até ~1120 px de largura.
